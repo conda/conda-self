@@ -50,14 +50,15 @@ conda plugins install -n base conda-index
 For frozen base, see the {doc}`reference/cli` for the prompt and version
 details.
 
-## Update all installed packages
+## Update conda and plugins
 
 ```bash
 conda self update
 ```
 
-This updates every installed package in the base environment. To update only
-conda and its dependencies, use `conda self update --conda-only` instead.
+This updates conda and all installed conda plugins, allowing their dependencies
+to update too. To target only conda and its dependencies, use
+`conda self update --conda-only` instead.
 
 ## Remove a plugin
 
