@@ -31,14 +31,18 @@ def install_command_to_run(
     else:
         update_flag = "--update-specs"
 
+    if native_install:
+        install_command = ["plugins", "install", "-n", "base"]
+    else:
+        install_command = ["install", f"--prefix={sys.prefix}"]
+        if hasattr(context, "protect_frozen_envs"):
+            install_command.append("--override-frozen")
+
     return [
         sys.executable,
         "-m",
         "conda",
-        *(("plugins",) if native_install else ()),
-        "install",
-        f"--prefix={sys.prefix}",
-        *(("--override-frozen",) if hasattr(context, "protect_frozen_envs") else ()),
+        *install_command,
         *(("--force-reinstall",) if force_reinstall else ()),
         *(("--dry-run",) if dry_run else ()),
         *(("--json",) if json else ()),
