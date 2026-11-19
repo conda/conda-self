@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import os
 import sys
-from subprocess import run
+from subprocess import PIPE, CompletedProcess, run
 
 from conda.base.context import context
 
@@ -94,3 +94,38 @@ def uninstall_specs_in_protected_env(
     ]
     process = run(cmd)
     return process.returncode
+
+
+def run_in_protected_env(
+    command: tuple[str, ...],
+    args: list[str],
+    *,
+    dry_run: bool = False,
+    json: bool = False,
+    yes: bool = False,
+    quiet: bool = False,
+    capture_stdout: bool = False,
+) -> CompletedProcess[str]:
+    """Run conda against its own prefix, including when base is frozen."""
+    cmd = [
+        sys.executable,
+        "-m",
+        "conda",
+        *command,
+        f"--prefix={sys.prefix}",
+        *(("--override-frozen",) if hasattr(context, "protect_frozen_envs") else ()),
+        *(("--dry-run",) if dry_run else ()),
+        *(("--json",) if json else ()),
+        *(("--yes",) if yes else ()),
+        *(("--quiet",) if quiet else ()),
+        *args,
+    ]
+    return run(cmd, stdout=PIPE if capture_stdout else None, text=True)
+
+
+def uninstall_specs_in_protected_env(
+    specs: list[str],
+    json: bool = False,
+    yes: bool = True,
+) -> int:
+    return run_in_protected_env(("remove",), specs, json=json, yes=yes).returncode
