@@ -58,9 +58,11 @@ def channel_url_from_package_url(url: object) -> str | None:
     if not raw_url:
         return None
     parts = split_conda_url_easy_parts(context.known_subdirs, raw_url)
-    if not parts.scheme or not parts.hostname:
+    if not parts.scheme or (parts.scheme != "file" and not parts.hostname):
         return None
-    netloc = parts.hostname if parts.port is None else f"{parts.hostname}:{parts.port}"
+    netloc = parts.hostname or ""
+    if parts.port is not None:
+        netloc = f"{netloc}:{parts.port}"
     path = parts.path or ""
     return f"{parts.scheme}://{netloc}{path}".rstrip("/")
 
