@@ -76,9 +76,7 @@ def execute(args: argparse.Namespace) -> int:
     else:
         package_names = [
             "conda",
-            *sorted(
-                get_installed_plugin_package_names(context.root_prefix) - {"conda-self"}
-            ),
+            *sorted(get_installed_plugin_package_names(context.root_prefix)),
         ]
 
     prefix_data = PrefixData(context.root_prefix)

@@ -145,6 +145,7 @@ All modes use `conda install --update-deps` with the selected packages. The
 default and `--all` target conda and its installed plugins, not every package
 in the base environment. Unlike earlier versions, `--all` no longer passes
 `--all` to `conda install`. Dependencies can still change during the solve.
+These updates include `conda-self` when it is installed as a conda package.
 
 ---
 

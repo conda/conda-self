@@ -32,24 +32,29 @@ def test_update_plugin_invalid(conda_cli: CondaCLIFixture):
 
 
 @pytest.mark.parametrize(
-    "arguments,expected_names",
+    "arguments,conda_self_record,expected_names",
     (
-        (("--plugin", "plugin-conda-package"), {"plugin-conda-package"}),
-        (("--all",), {"conda", "plugin-conda-package"}),
-        (("--plugin", "plugin-python-project"), None),
-        (("--plugin", "plugin-conda-package>=1.0"), None),
-        (("--plugin", "conda-forge::plugin-conda-package"), None),
-        (("--plugin", "plugin-conda-package[build=0]"), None),
-        (("--plugin", "PLUGIN-CONDA-PACKAGE"), {"plugin-conda-package"}),
-        (("--plugin", "CONDA-SELF"), None),
-        (("--plugin", "plugin-*"), None),
-        (("--plugin", "*"), None),
-        (("--plugin", ""), None),
-        (("--plugin", "conda-self"), None),
+        ((), True, {"conda", "conda-self", "plugin-conda-package"}),
+        (("--all",), True, {"conda", "conda-self", "plugin-conda-package"}),
+        ((), False, {"conda", "plugin-conda-package"}),
+        (("--all",), False, {"conda", "plugin-conda-package"}),
+        (("--conda-only",), True, {"conda"}),
+        (("--plugin", "plugin-conda-package"), True, {"plugin-conda-package"}),
+        (("--plugin", "plugin-python-project"), True, None),
+        (("--plugin", "conda-self"), True, None),
+        (("--plugin", "plugin-conda-package>=1.0"), True, None),
+        (("--plugin", "conda-forge::plugin-conda-package"), True, None),
+        (("--plugin", "plugin-conda-package[build=0]"), True, None),
+        (("--plugin", "PLUGIN-CONDA-PACKAGE"), True, {"plugin-conda-package"}),
+        (("--plugin", "CONDA-SELF"), True, None),
+        (("--plugin", "plugin-*"), True, None),
+        (("--plugin", "*"), True, None),
+        (("--plugin", ""), True, None),
     ),
 )
 def test_update_uses_conda_package_names(
     arguments: tuple[str, ...],
+    conda_self_record: bool,
     expected_names: set[str] | None,
     conda_cli: CondaCLIFixture,
     monkeypatch: MonkeyPatch,
@@ -63,6 +68,7 @@ def test_update_uses_conda_package_names(
         ("conda", None),
         ("conda-self", "conda_self"),
         ("plugin-conda-package", "plugin-python-project"),
+        ("unrelated-package", None),
     ):
         files = ()
         if distribution_name:
@@ -74,6 +80,8 @@ def test_update_uses_conda_package_names(
                 f"Metadata-Version: 2.1\nName: {distribution_name}\nVersion: 1.0\n"
             )
             files = (str(entry_points.relative_to(tmp_path)),)
+        if name == "conda-self" and not conda_self_record:
+            continue
         record = PrefixRecord(
             name=name,
             version="1.0",
@@ -329,6 +337,7 @@ def test_update(
     (
         pytest.param((), "conda", id="conda"),
         pytest.param((), "conda-libmamba-solver", id="default-plugin"),
+        pytest.param((), "conda-self", id="default-self"),
         pytest.param(("--conda-only",), "conda", id="conda-only"),
         pytest.param(("--force-reinstall",), "conda", id="reinstall"),
         pytest.param(
@@ -337,6 +346,7 @@ def test_update(
             id="plugin",
         ),
         pytest.param(("--all",), "conda", id="all"),
+        pytest.param(("--all",), "conda-self", id="all-self"),
     ),
 )
 def test_update_specs_prevent_downgrades(
@@ -350,6 +360,7 @@ def test_update_specs_prevent_downgrades(
         for name, version in (
             ("conda", "26.9.3"),
             ("conda-libmamba-solver", "26.7.0"),
+            ("conda-self", "0.3.0"),
         )
     }
     mocker.patch("conda.core.prefix_data.PrefixData.get", side_effect=records.get)
@@ -371,6 +382,7 @@ def test_update_specs_prevent_downgrades(
     older, newer = {
         "conda": ("26.9.2", "26.9.4"),
         "conda-libmamba-solver": ("26.6.0", "26.7.1"),
+        "conda-self": ("0.2.1", "0.3.1"),
     }[package_name]
     assert spec.match(installed)
     assert spec.match(PackageRecord.from_objects(installed, version=newer))
