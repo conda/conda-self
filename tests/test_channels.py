@@ -257,14 +257,29 @@ def test_hook_does_nothing_without_check_env_var(
     assert capsys.readouterr().err == ""
 
 
+@pytest.mark.parametrize(
+    ("channel", "url"),
+    (
+        pytest.param("conda-forge", None, id="channel-name"),
+        pytest.param(
+            "file:///channels/team",
+            "file:///channels/team/osx-arm64/conda-1.0-0.conda",
+            id="local-package-url",
+        ),
+    ),
+)
 def test_hook_does_nothing_when_nothing_moves(
-    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    channel: str,
+    url: str | None,
 ) -> None:
     monkeypatch.setenv("CONDA_SELF_CHECK_CHANNEL_CHANGES", "1")
-    unlink_precs = (installed_package("conda", "conda-forge"),)
-    link_precs = (installed_package("conda", "conda-forge"),)
+    monkeypatch.delenv("CONDA_SELF_ALLOW_CHANNEL_CHANGES", raising=False)
+    record = PrefixRecord.from_objects(installed_package("conda", channel), url=url)
 
-    check_solved_channel_changes("repodata.json", unlink_precs, link_precs)
+    with hook_context(always_yes=True):
+        check_solved_channel_changes("repodata.json", (record,), (record,))
 
     assert capsys.readouterr().err == ""
 
