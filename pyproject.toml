@@ -94,7 +94,7 @@ conda-pypi = ">=0.13.0"
 pip = "*"
 
 [tool.pixi.tasks]
-build-conda = "python -m pip wheel --no-deps --wheel-dir .pixi/conda-source/$PIXI_ENVIRONMENT_NAME https://github.com/conda/conda/archive/bdbad6818c317c7559c06da70923e268a4eacd44.tar.gz#sha256=83ed2056a20895fa45c8e4402269d32c1c1221d9a23d47b3eadd9ddda1f7f6a7"
+build-conda = "python -m pip wheel --no-deps --wheel-dir .pixi/conda-source/$PIXI_ENVIRONMENT_NAME https://github.com/conda/conda/archive/bdbad6818c317c7559c06da70923e268a4eacd44.tar.gz#sha256=041c2e9c7c58f67d7007dbdcfb948416c9013f0eb2917e271c25f92eaada4f45"
 convert-conda = { cmd = "rm -f .pixi/conda-source/$PIXI_ENVIRONMENT_NAME/noarch/conda-26.11.0.dev66-pypi_0.conda && python -m conda pypi convert --output-folder .pixi/conda-source/$PIXI_ENVIRONMENT_NAME/noarch .pixi/conda-source/$PIXI_ENVIRONMENT_NAME/conda-26.11.0.dev66-py3-none-any.whl", depends-on = ["build-conda"] }
 install-conda = { cmd = "python -m conda install --yes --no-deps .pixi/conda-source/$PIXI_ENVIRONMENT_NAME/noarch/conda-26.11.0.dev66-pypi_0.conda", depends-on = ["convert-conda"], env = { CONDA_SOLVER = "libmamba" } }
 conda = { cmd = "python -m conda", depends-on = ["install-conda"], env = { CONDA_CHANNELS = "conda-forge" } }
