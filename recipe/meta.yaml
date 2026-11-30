@@ -24,8 +24,8 @@ requirements:
     - hatch-vcs >=0.2.0
   run:
     - python >=3.11
-    # Canary packages use the previous release plus a commit count.
-    - conda >=26.10.0.66+gbdbad6818,26.10.0.*|>=26.11.0.dev66
+    # Native plugin installation into frozen base was added in conda/conda#17013.
+    - conda >26.10.0.64
 
 test:
   requires:

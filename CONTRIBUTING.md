@@ -111,11 +111,10 @@ comments are disabled.
 ## With `conda` only
 
 For Python 3.11 through 3.14, the pinned source revision is also available as
-`26.10.0.66+gbdbad6818` from `conda-canary/label/dev`. The recipe accepts this
-and later `26.10.0.*` canaries, as well as `26.11.0.dev66` and later versions.
-The canary version uses the previous release plus a commit count, while the
-wheel version uses the upcoming release. Python 3.15 still needs the Pixi
-source build because there is no canary package for that interpreter yet.
+`26.10.0.66+gbdbad6818` from `conda-canary/label/dev`. The recipe requires
+`conda >26.10.0.64` to include native plugin installation into frozen base.
+Python 3.15 still needs the Pixi source build because there is no canary
+package for that interpreter yet.
 
 1. Fork and clone this repository.
 ```
