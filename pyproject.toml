@@ -21,7 +21,7 @@ classifiers = [
   "Programming Language :: Python :: Implementation :: PyPy"
 ]
 dependencies = [
-  # "conda >=26.11.0.dev66",  # not on PyPI, installed via conda
+  # conda is installed via conda. See recipe/meta.yaml for supported versions.
 ]
 dynamic = ["version"]
 

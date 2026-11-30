@@ -110,8 +110,12 @@ comments are disabled.
 
 ## With `conda` only
 
-This setup requires the final conda 26.11.0 release. Until it is available,
-use the Pixi setup above.
+For Python 3.11 through 3.14, the pinned source revision is also available as
+`26.10.0.66+gbdbad6818` from `conda-canary/label/dev`. The recipe accepts this
+and later `26.10.0.*` canaries, as well as `26.11.0.dev66` and later versions.
+The canary version uses the previous release plus a commit count, while the
+wheel version uses the upcoming release. Python 3.15 still needs the Pixi
+source build because there is no canary package for that interpreter yet.
 
 1. Fork and clone this repository.
 ```
@@ -122,10 +126,12 @@ git clone https://github.com/conda/conda-self
 cd conda-self
 ```
 
-3. Create an environment with Python 3.11 or later and the conda dependencies.
+3. Create an environment with the pinned canary and Python 3.11 through 3.14.
 ```
-conda create -n conda-self-dev "python>=3.11" "conda>=26.11.0" pip
+conda create -n conda-self-dev -c conda-forge "python>=3.11,<3.15" "conda-canary/label/dev::conda==26.10.0.66+gbdbad6818" pip
 ```
+   Once conda 26.11.0 is released, use `"conda>=26.11.0"` instead of the
+   channel-qualified canary spec.
 4. Activate the environment and install `conda self`.
 ```
 conda activate conda-self-dev

@@ -6,7 +6,8 @@ environment: installing, updating, and removing them.
 
 ## Prerequisites
 
-- conda 26.11.0 or later and Python 3.11 or later
+- Python 3.11 or later and conda 26.11.0 or later, or a supported
+  development build from the [contributor setup](https://github.com/conda/conda-self/blob/main/CONTRIBUTING.md#with-conda-only)
 - conda-self installed in base for the update and remove steps
 - Base environment protected (see {doc}`protecting-base`)
 

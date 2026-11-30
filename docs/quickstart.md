@@ -5,7 +5,8 @@ and maintain base.
 
 ## Prerequisites
 
-- Use conda 26.11.0 or later and Python 3.11 or later.
+- Use Python 3.11 or later and conda 26.11.0 or later, or a supported
+  development build from the [contributor setup](https://github.com/conda/conda-self/blob/main/CONTRIBUTING.md#with-conda-only).
 - Install conda-self in base.
 
 ## Protect your base environment

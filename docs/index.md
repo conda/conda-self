@@ -13,7 +13,9 @@ frozen so regular conda commands refuse to modify it unless
 
 ## Quick example
 
-Conda-self requires conda 26.11.0 or later and Python 3.11 or later.
+Conda-self requires Python 3.11 or later and conda 26.11.0 or later,
+or a supported development build as described in the
+[contributor setup](https://github.com/conda/conda-self/blob/main/CONTRIBUTING.md#with-conda-only).
 See the {doc}`reference/cli` for how conda handles a frozen base.
 
 ```bash
