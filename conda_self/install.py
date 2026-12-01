@@ -10,7 +10,6 @@ def install_command_to_run(
     *,
     force_reinstall: bool = False,
     update_dependencies: bool = False,
-    update_all: bool = False,
     dry_run: bool = False,
     json: bool = False,
     yes: bool = False,
@@ -20,9 +19,7 @@ def install_command_to_run(
     verbosity: int = 0,
 ) -> list[str]:
     """Build the conda install command for the running installation."""
-    if update_all:
-        update_flag = "--all"
-    elif update_dependencies:
+    if update_dependencies:
         update_flag = "--update-deps"
     else:
         update_flag = "--update-specs"
@@ -55,7 +52,6 @@ def install_specs_in_protected_env(
     specs: list[str],
     force_reinstall: bool = False,
     update_dependencies: bool = False,
-    update_all: bool = False,
     dry_run: bool = False,
     json: bool = False,
     yes: bool = False,
@@ -79,7 +75,6 @@ def install_specs_in_protected_env(
         specs,
         force_reinstall=force_reinstall,
         update_dependencies=update_dependencies,
-        update_all=update_all,
         dry_run=dry_run,
         json=json,
         yes=yes,

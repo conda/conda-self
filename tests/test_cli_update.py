@@ -240,24 +240,15 @@ def test_update_output_options(
 
 
 @pytest.mark.parametrize(
-    ("update_dependencies", "update_all", "expected_flag", "unexpected_flags"),
+    ("update_dependencies", "expected_flag", "unexpected_flags"),
     (
         pytest.param(
             True,
-            False,
             "--update-deps",
             ("--update-specs", "--all"),
             id="update-deps",
         ),
         pytest.param(
-            False,
-            True,
-            "--all",
-            ("--update-specs", "--update-deps"),
-            id="all",
-        ),
-        pytest.param(
-            False,
             False,
             "--update-specs",
             ("--update-deps", "--all"),
@@ -267,7 +258,6 @@ def test_update_output_options(
 )
 def test_install_specs_update_flags(
     update_dependencies: bool,
-    update_all: bool,
     expected_flag: str,
     unexpected_flags: tuple[str, ...],
     monkeypatch: MonkeyPatch,
@@ -283,7 +273,7 @@ def test_install_specs_update_flags(
     monkeypatch.setattr("conda_self.install.run", run)
 
     code = install_specs_in_protected_env(
-        ["conda"], update_dependencies=update_dependencies, update_all=update_all
+        ["conda"], update_dependencies=update_dependencies
     )
     assert code == 0
     assert expected_flag in commands[0]
