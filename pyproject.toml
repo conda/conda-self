@@ -101,6 +101,7 @@ conda = { cmd = "python -m conda", depends-on = ["install-conda"], env = { CONDA
 
 [tool.pixi.tasks.demos]
 cmd = """bash -c 'if [ -n "$1" ]; then vhs "demos/$1.tape"; else for tape in demos/*.tape; do [[ "$(basename "$tape")" == _* ]] && continue; vhs "$tape"; done; fi' -- {{ name }}"""
+depends-on = ["convert-conda"]
 args = [{ arg = "name", default = "" }]
 description = "Record demo GIFs"
 

@@ -37,6 +37,8 @@ conda plugins install -n base conda-index conda-spawn
 
 ![Update demo](../../demos/update.gif)
 
+{download}`Watch the MP4 recording <../../demos/update.mp4>`.
+
 Update conda and its dependencies without targeting all conda plugins:
 
 ```bash
