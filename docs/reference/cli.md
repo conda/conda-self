@@ -102,7 +102,7 @@ Update conda and all installed conda plugins by default, or target conda or
 one conda plugin. Dependencies of the requested packages can also be updated.
 
 ```
-conda self update [--plugin NAME | --all | --conda-only] [--force-reinstall] [--dry-run] [--yes] [--json] [--quiet]
+conda self update [--plugin NAME | --all | --conda-only] [--allow-channel-changes] [--force-reinstall] [--dry-run] [--yes] [--json] [--quiet]
 ```
 
 `--plugin`
@@ -121,11 +121,19 @@ conda self update [--plugin NAME | --all | --conda-only] [--force-reinstall] [--
 : Uninstall and reinstall each requested package, even if it is already
   installed.
 
+`--allow-channel-changes`
+: Allow updates that move installed packages to another channel. Without this
+  flag, channel changes require interactive confirmation and default to No.
+  `--yes`, JSON output, and non-interactive calls refuse such changes unless
+  this flag is present.
+
 `--dry-run`
-: Show what would change without making modifications.
+: Show what would change without making modifications. Report channel changes
+  without prompting.
 
 `--yes`
-: Skip confirmation prompts.
+: Skip the package transaction prompt. Channel changes still require
+  `--allow-channel-changes`.
 
 ```bash
 # Update conda and all installed conda plugins
