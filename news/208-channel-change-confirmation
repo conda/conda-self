@@ -1,0 +1,11 @@
+### Enhancements
+
+* Warn and require explicit opt-in when `conda self update` would move base packages between channels (for example `main` to `conda-forge`). In interactive mode, confirmation is asked (default No); with `--yes`, `--json`, or other non-interactive runs, the update is refused unless `--allow-channel-changes` is passed. (#208 via #212)
+
+### Bug fixes
+
+### Deprecations
+
+### Docs
+
+### Other
