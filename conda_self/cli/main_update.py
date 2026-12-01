@@ -47,6 +47,7 @@ def execute(args: argparse.Namespace) -> int:
     from conda.base.context import context
     from conda.core.prefix_data import PrefixData
     from conda.exceptions import CondaValueError, PackageNotInstalledError
+    from conda.models.match_spec import MatchSpec
     from conda.plugins.subcommands.plugins.package_validation import (
         get_installed_plugin_package_names,
         require_installed_plugin_specs,
@@ -54,13 +55,17 @@ def execute(args: argparse.Namespace) -> int:
 
     from ..install import install_specs_in_protected_env
 
-    if args.plugin:
-        if args.plugin == "conda-self":
+    if args.plugin is not None:
+        plugin_spec = MatchSpec(args.plugin)
+        if not plugin_spec.is_name_only_spec:
+            raise CondaValueError("--plugin requires an installed conda package name.")
+        plugin_name = plugin_spec.name
+        if plugin_name == "conda-self":
             raise CondaValueError("Use 'conda self update --all' to update conda-self.")
         require_installed_plugin_specs(
-            [args.plugin], context.root_prefix, command="update"
+            [plugin_spec], context.root_prefix, command="update"
         )
-        package_names = [args.plugin]
+        package_names = [plugin_name]
     elif args.all:
         package_names = [
             "conda",
