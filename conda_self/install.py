@@ -102,7 +102,10 @@ def install_specs_in_protected_env(
     )
     # Hold legacy install JSON until validation and any rollback finish.
     result = run(
-        cmd, env=env, stdout=PIPE if json and validate_after_install else None, text=True
+        cmd,
+        env=env,
+        stdout=PIPE if json and validate_after_install else None,
+        text=True,
     )
     if result.returncode == 0 and validate_after_install:
         from conda.models.match_spec import MatchSpec

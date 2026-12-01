@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 from subprocess import CompletedProcess
 from typing import TYPE_CHECKING
 
@@ -61,6 +62,13 @@ def test_update_plugin_invalid(conda_cli: CondaCLIFixture):
             None,
             id="all",
         ),
+        pytest.param(
+            ("--allow-channel-changes", "--quiet"),
+            ("--quiet", "--update-deps", "conda"),
+            ("--update-specs", "--all"),
+            None,
+            id="allow-channel-changes",
+        ),
     ),
 )
 def test_update_output_options(
@@ -72,9 +80,13 @@ def test_update_output_options(
     monkeypatch: MonkeyPatch,
 ) -> None:
     commands: list[list[str]] = []
+    environments: list[dict[str, str]] = []
+    monkeypatch.setenv("CONDA_SELF_CHECK_CHANNEL_CHANGES", "0")
+    monkeypatch.setenv("CONDA_SELF_ALLOW_CHANNEL_CHANGES", "1")
 
     def run(command: list[str], **kwargs) -> CompletedProcess[str]:
         commands.append(command)
+        environments.append(kwargs["env"])
         if expected_json is not None:
             print(json.dumps(expected_json))
         return CompletedProcess(command, 0)
@@ -82,6 +94,13 @@ def test_update_output_options(
     monkeypatch.setattr("conda_self.install.run", run)
 
     out, _err, _exc = conda_cli("self", "update", *extra_args)
+
+    assert environments[0]["CONDA_SELF_CHECK_CHANNEL_CHANGES"] == "1"
+    assert environments[0]["CONDA_SELF_ALLOW_CHANNEL_CHANGES"] == (
+        "1" if "--allow-channel-changes" in extra_args else "0"
+    )
+    assert os.environ["CONDA_SELF_CHECK_CHANNEL_CHANGES"] == "0"
+    assert os.environ["CONDA_SELF_ALLOW_CHANNEL_CHANGES"] == "1"
 
     if expected_json is None:
         assert out == ""
