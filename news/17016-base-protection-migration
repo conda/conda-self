@@ -1,0 +1,10 @@
+### Bug fixes
+
+* Plan a fresh default environment with the configured conda solver before
+  protecting base. Show version, build, and channel changes for confirmation,
+  then install the approved packages and verify the destination before resetting
+  base. Keep conda and its plugins in base without silently dropping user
+  applications from the migration (conda/conda-self#233).
+* Preserve an exact recovery snapshot and user files. Reject external Python
+  packages, external editable installs, and untracked Python code in package directories
+  before changing environments. Requires conda 26.11.0 or later.

@@ -39,7 +39,7 @@ and community feedback:
    that froze base.
 
 2. UX testing showed that "protect" did not communicate what the
-   command actually does -- cloning base to a working environment
+   command did -- cloning base to a working environment
    and locking down the original. The command was renamed to
    `conda self migrate` (later `conda migrate`).
 
@@ -94,10 +94,8 @@ Plugin installation
   Conda 26.11.0 introduces `conda plugins install`, which checks requested
   packages before changing the environment. Using that command in
   `conda self install` avoids installing and then removing a package simply to
-  discover whether it provides a plugin. On older conda versions, conda-self
-  still calls [conda install](inv:conda:std:doc#commands/install), checks the
-  installed entry points, and removes requested packages that fail validation.
-  Their dependencies may remain installed.
+  discover whether it provides a plugin. Conda-self requires these native
+  plugin APIs.
 
 Snapshot-based recovery
 : Snapshots use conda's explicit format and contain an `@EXPLICIT` marker

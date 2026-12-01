@@ -9,7 +9,8 @@ readonly DEMO_ROOT
 trap 'rm -rf -- "$DEMO_ROOT"' EXIT
 
 _setup_demo() {
-    local variable hook
+    local variable hook source_python
+    source_python="$(command -v python)"
     local conda_packages=("$DEMO_CONDA_SOURCE"/conda-*-pypi_0.conda)
     for variable in ${!CONDA_@} ${!_CONDA_@} ${!PIXI_@}; do
         unset "$variable"
@@ -39,13 +40,18 @@ _setup_demo() {
     DEMO_STAGE="native conda entry points"
     "$MINIFORGE_DIR/bin/python" -m conda init --no-user bash \
         >> "$DEMO_ROOT/setup.log" 2>&1 || return 1
-    DEMO_STAGE=plugin
-    "$MINIFORGE_DIR/bin/python" -m pip --isolated install --no-input \
-        --index-url https://pypi.org/simple -e "$DEMO_SOURCE" \
+    DEMO_STAGE="plugin package"
+    "$source_python" -m conda pypi convert --editable "$DEMO_SOURCE" \
+        --output-folder "$DEMO_ROOT/packages" \
         >> "$DEMO_ROOT/setup.log" 2>&1 || return 1
+    local self_packages=("$DEMO_ROOT/packages"/conda-self-*.conda)
+    [[ ${#self_packages[@]} == 1 && -f "${self_packages[0]}" ]] || return 1
+    DEMO_STAGE=plugin
+    "$MINIFORGE_DIR/bin/python" -m conda install --yes --no-deps \
+        "${self_packages[0]}" >> "$DEMO_ROOT/setup.log" 2>&1 || return 1
     DEMO_STAGE="native conda verification"
     "$MINIFORGE_DIR/bin/python" -c \
-        'import sys; from pathlib import Path; import conda; from conda.plugins.subcommands.plugins import install; expected = Path(sys.argv[1]).name.removeprefix("conda-").removesuffix("-pypi_0.conda"); assert conda.__version__ == expected' \
+        'import sys; from pathlib import Path; import conda; from conda.core.prefix_data import PrefixData; from conda.plugins.subcommands.plugins import install; expected = Path(sys.argv[1]).name.removeprefix("conda-").removesuffix("-pypi_0.conda"); assert conda.__version__ == expected; assert PrefixData(sys.prefix, interoperability=False).get("conda-self")' \
         "${conda_packages[0]}" >> "$DEMO_ROOT/setup.log" 2>&1 || return 1
 
     DEMO_STAGE=activation

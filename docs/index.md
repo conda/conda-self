@@ -6,9 +6,9 @@ conda-self provides commands to install, update, and remove
 [conda plugins](inv:conda:std:doc#dev-guide/plugins/index)
 in a protected base environment. It integrates with
 [conda doctor](inv:conda:std:doc#commands/doctor) to set up base
-protection -- cloning your current base to a `default` environment,
-removing conda packages not retained by base protection, and marking it as
-frozen so regular conda commands refuse to modify it unless
+protection -- preparing a `default` environment for your user packages,
+retaining conda and its plugins in base, and marking base as frozen so
+regular conda commands refuse to modify it unless
 `--override-frozen` is passed.
 
 ## Quick example
@@ -43,12 +43,12 @@ $ conda self reset
 
 `conda self` keeps your base environment minimal and stable:
 
-1. **Base protection** -- `conda doctor -n base base-protection --fix` clones
-   base to `default`, removes conda packages not retained by base protection,
-   and marks it as frozen
+1. **Base protection** -- `conda doctor -n base base-protection --fix` solves
+   a `default` environment for your user packages, shows the proposed changes,
+   and prepares it before resetting and freezing base
 2. **Plugin management** -- `conda self update` and `conda self remove`
    maintain plugins in protected base. For installation, use
-   `conda plugins install` when available
+   `conda plugins install`
 3. **Reset** -- `conda self reset` restores base from an installer or
    base-protection snapshot, or removes conda packages not retained by `current`
 

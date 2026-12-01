@@ -29,13 +29,18 @@ conda doctor -n base base-protection --fix
 
 This does four things:
 
-1. Tries to save a snapshot of base in conda's explicit format
-2. Clones your current base environment to a new `default` environment
-3. Removes conda packages other than conda, conda-self, configured permanent
-   packages, their dependencies, and installed conda packages named in an
-   available installer snapshot
+1. Uses your configured solver to plan `default` and shows both final package
+   sets, including version, build, and channel changes
+2. After confirmation, saves a recovery snapshot, prepares `default` with the
+   approved packages and your user files, and checks the result
+3. Retains conda, its plugins, configured permanent packages, installer-snapshot
+   packages, and their dependencies in base
 4. Marks base as frozen so regular conda commands refuse to modify it unless
    `--override-frozen` is passed
+
+Versions in `default` can differ from those in base. External Python packages
+and external editable installs must be handled before migration. See
+{doc}`tutorials/protecting-base` for supported inputs and recovery.
 
 (quickstart-install-plugin)=
 ## Install a plugin
