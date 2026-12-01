@@ -9,7 +9,7 @@ readonly DEMO_ROOT
 trap 'rm -rf -- "$DEMO_ROOT"' EXIT
 
 _setup_demo() {
-    local variable hook source_python
+    local variable hook source_python native_version
     source_python="$(command -v python)"
     local conda_packages=("$DEMO_CONDA_SOURCE"/conda-*-pypi_0.conda)
     for variable in ${!CONDA_@} ${!_CONDA_@} ${!PIXI_@}; do
@@ -53,6 +53,11 @@ _setup_demo() {
     "$MINIFORGE_DIR/bin/python" -c \
         'import sys; from pathlib import Path; import conda; from conda.core.prefix_data import PrefixData; from conda.plugins.subcommands.plugins import install; expected = Path(sys.argv[1]).name.removeprefix("conda-").removesuffix("-pypi_0.conda"); assert conda.__version__ == expected; assert PrefixData(sys.prefix, interoperability=False).get("conda-self")' \
         "${conda_packages[0]}" >> "$DEMO_ROOT/setup.log" 2>&1 || return 1
+
+    # The editable demo archive lacks the recipe's conda runtime requirement.
+    native_version="$("$MINIFORGE_DIR/bin/python" -c 'import conda; print(conda.__version__)')" || return 1
+    export CONDA_PINNED_PACKAGES="conda>=$native_version"
+    export CONDA_SOLVER=libmamba
 
     DEMO_STAGE=activation
     hook="$("$MINIFORGE_DIR/bin/conda" shell.bash hook)" || return 1

@@ -1,6 +1,7 @@
 Source demos/_settings.tape
 
 Output demos/base-protection.gif
+Output demos/base-protection.mp4
 
 Env TMPDIR "/tmp"
 
@@ -76,3 +77,9 @@ Hide
 Type `test "$?" -eq 0 || exit 1`
 Enter
 Wait /\$\s*$/
+Type `conda config --show default_activation_env --json | python -c 'import json, os, sys; assert json.load(sys.stdin)["default_activation_env"] == os.environ["CONDA_PREFIX"]' || exit 1`
+Enter
+Wait /\$\s*$/
+Type "exit"
+Enter
+Sleep 1s

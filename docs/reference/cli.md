@@ -1,23 +1,28 @@
 # CLI reference
 
-All commands are available as `conda self <cmd>`.
+The `conda self` commands maintain the conda installation in base, independently
+of the currently active project environment. Installation, update, and removal
+work with protected or unprotected base. Base protection itself is a
+`conda doctor` health check.
+
+Conda-self requires Python 3.11 or later and the native plugin APIs in conda
+26.11.0 or later.
 
 ---
 
 ## self install
 
-`conda self install` is pending deprecation in conda-self 0.4.0. With conda
-26.11.0 or later, install plugins in base with the native command. The
-explicit environment name targets base even when another environment is active.
+`conda self install` is pending deprecation in conda-self 0.4.0. Install plugins
+in base with the native command. The explicit environment name targets base
+even when another environment is active.
 
 ```bash
 conda plugins install -n base conda-index
 ```
 
 A plugin installation can also change dependencies in base. If base is frozen,
-conda versions with the interactive freeze prompt show the reason and ask for
-permission to proceed. Press Enter to decline. Versions without the prompt
-report a frozen-environment error. See
+conda shows the reason and asks for permission to proceed. Press Enter to
+decline. See
 [conda/conda#17013](https://github.com/conda/conda/pull/17013).
 
 During the deprecation period, existing `conda self install` calls still
@@ -30,7 +35,9 @@ conda self install <specs>... [--force-reinstall] [--dry-run] [--yes] [--json] [
 
 `specs`
 : One or more package names to install. Channel-qualified package specs
-  (`channel::pkg`) are rejected -- use [conda config](inv:conda:std:doc#commands/config) instead.
+  (`channel::pkg`) are rejected. Use [conda config](inv:conda:std:doc#commands/config)
+  to configure channels for this wrapper. The native `conda plugins install`
+  command accepts channel-qualified specs.
 
 `--force-reinstall`
 : Reinstall each requested package even if it is already installed.
@@ -55,8 +62,7 @@ During this period Python hides the `PendingDeprecationWarning` by default.
 Once at least four months and two regular conda releases have passed, a March
 or September conda-self release can begin warning on each use. The following
 March or September is the earliest removal window. The preceding conda-self
-release will announce the removal, and the release that removes the command
-will require conda 26.11.0 or later.
+release will announce the removal.
 See [CEP 9](https://conda.org/learn/ceps/cep-0009/).
 
 ---
@@ -103,7 +109,8 @@ conda self update [--plugin NAME | --all | --conda-only] [--allow-channel-change
 ```
 
 `--plugin`
-: Update a single installed conda plugin.
+: Update a single installed conda plugin, using its conda package name.
+  To update conda-self, use the default mode or `--all`.
 
 `--all`
 : Update conda and all installed conda plugins (the default).
@@ -120,7 +127,8 @@ conda self update [--plugin NAME | --all | --conda-only] [--allow-channel-change
 
 `--allow-channel-changes`
 : Allow updates that move installed packages to another channel. Without this
-  flag, channel changes require interactive confirmation and default to No.
+  flag, channel changes and unknown package channels require interactive
+  confirmation and default to No.
   `--yes`, JSON output, and non-interactive calls refuse such changes unless
   this flag is present.
 
@@ -239,24 +247,34 @@ conda doctor -n base base-protection [--fix] [--dry-run]
 
 `--fix`
 : Enable base protection. This:
+
   1. Uses the configured solver to plan a fresh `default` from selected user requests
   2. Shows both final package sets and version, build, and channel changes before confirmation
   3. Saves the recovery snapshot to `conda-meta/base-protection-state.explicit.txt`
   4. Installs the approved packages in `default`, preserves user files, and checks the result
-  5. Resets base to conda, plugins, permanent and installer packages, and their dependencies
+  5. Resets base to conda, conda-self, installed plugins, configured permanent
+     packages, installed installer-snapshot packages, and their current dependencies
   6. Marks base as frozen and sets the default activation environment
 
-Versions and builds in `default` can differ from those in base. The plan is also
+Versions, builds, and channels in `default` can differ from those in base. The plan is also
 displayed with `--quiet`. `--dry-run` displays the plan without creating
 environments or writing snapshots. A usable recovery snapshot is required.
 The approved package choices are installed without another solve. An existing
-`default` is preserved until you confirm its replacement.
+`default` is preserved until you confirm its replacement. An existing environment
+or directory is deleted and recreated only after a separate confirmation.
+Neither operation merges environments.
 
 User requests come from conda's history. Missing history is filled from installed
 top-level user packages. Applications that depend on conda or a plugin remain
 in the request list. If the proposed result omits a selected user package or
 includes conda or a known conda plugin, migration stops before changes.
 The prepared environment is checked again for conda plugins before base is reset.
+
+Successful protection sets `default_activation_env` in the user configuration
+to the new environment's path, replacing its previous value while preserving
+unrelated settings. It does not activate `default` in the current shell or
+change an editor's selected interpreter. Automatic activation in new shells
+still depends on conda's `auto_activate` setting.
 
 Without `--fix`, reports whether base is currently protected.
 
@@ -271,7 +289,30 @@ conda doctor -n base base-protection --fix
 conda doctor --list
 ```
 
-External Python packages, external editable installations, and untracked Python code in
-package directories are not supported. Migration stops before changes if it
+External Python packages, external editable installations, and untracked
+Python code in package directories are not supported. Migration stops before changes if it
 finds these or cannot read the package metadata. Other user files are preserved.
-See {doc}`../tutorials/protecting-base` for details and recovery after a failed reset.
+See {doc}`../guides/protecting-base` for details and recovery after a failed reset.
+
+
+(overriding-base-protection)=
+## Overriding or removing protection
+
+Use a working environment for ordinary project packages. These options allow
+modifications that base protection would otherwise prevent:
+
+| Option | Scope |
+| --- | --- |
+| `--override-frozen` on a conda command | Bypasses frozen-environment protection for that command |
+| `CONDA_PROTECT_FROZEN_ENVS=false` | Disables frozen checks for commands receiving that environment variable |
+| `protect_frozen_envs: false` in conda configuration | Disables frozen checks for commands using that configuration, including other frozen environments |
+
+To remove base's frozen marker entirely:
+
+```bash
+rm "$(conda info --base)/conda-meta/frozen"
+```
+
+Removing this marker does not restore removed packages, delete `default`, or
+restore the previous `default_activation_env` value. It only removes the
+frozen marker from base. Conda's other transaction checks still apply.

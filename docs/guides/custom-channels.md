@@ -11,15 +11,21 @@ conda-self uses your configured channels for all operations. Use
 conda config --add channels my-channel -n base
 ```
 
-On conda 26.11.0 or later, install the plugin into base.
+Install the plugin into base with the native command, available in the conda
+versions supported by conda-self:
 
 ```bash
 conda plugins install -n base my-plugin
 ```
 
-On older conda versions, use `conda self install my-plugin`. That command
-rejects channel-qualified package specs such as `conda-forge::my-plugin`.
 Configuring the channel makes it available for future updates as well.
+
+:::{note}
+The native `conda plugins install` command also accepts channel-qualified specs
+such as `conda-forge::my-plugin`. The pending-deprecation `conda self install`
+command rejects those specs. For that command, configure the channel first
+and use the package name. See {doc}`../features` for the design rationale.
+:::
 
 ## Channel priority
 
@@ -56,3 +62,18 @@ conda config --add channels my-company-channel -n base
 # my-company-channel has higher priority (added last)
 conda plugins install -n base my-plugin
 ```
+
+## Confirm channel changes during updates
+
+Run `conda self update --dry-run` to inspect proposed changes. If an update
+moves an installed package to another channel, conda-self asks for separate
+confirmation and defaults to No. `--yes` does not approve channel changes.
+
+For a non-interactive update where you have chosen to allow channel changes,
+pass the explicit option:
+
+```bash
+conda self update --allow-channel-changes --yes
+```
+
+This allows channel changes for the whole update, including dependencies.
