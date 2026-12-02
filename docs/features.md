@@ -14,7 +14,8 @@ remain requested, so they cannot silently disappear from the plan.
 
 When `conda-meta/initial-state.explicit.txt` matches the original installer
 history entry, the installer's requests are excluded. Later explicit requests
-are preserved, including version constraints on installer-provided packages.
+recorded in conda's history are preserved, including version constraints on
+installer-provided packages.
 Installer packages and their current dependencies are not inferred as user
 requests. If the original installer history cannot be identified, existing
 recorded requests are kept.

@@ -65,9 +65,11 @@ requested independently.
 
 Packages supplied by the installer stay in base. When the installer snapshot
 and original installer history are available, those initial requests are left
-out of `default`. Later explicit requests are preserved. For example, a later
-`conda install six=1.16.0` still selects that version for `default`, even if the
-installer supplied `six`.
+out of `default`. Later explicit requests recorded in conda's history are
+preserved. For example, a recorded `six=1.16.0` request still selects that
+version for `default`, even if the installer supplied `six`. Conda may not
+record an install that makes no package changes, so those requests cannot be
+recovered during migration.
 
 The preview shows the final package sets for base and `default`, including
 version, build, and channel changes. Versions in `default` can differ from

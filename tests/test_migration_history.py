@@ -88,7 +88,7 @@ def installer_history(tmp_path):
     ids=[
         "installer-only",
         "user-packages",
-        "same-version-request",
+        "recorded-same-version-request",
         "removed-then-dependency",
         "removed-then-requested",
         "removed-and-requested-together",
@@ -97,7 +97,7 @@ def installer_history(tmp_path):
         "channel-version-build",
     ],
 )
-def test_later_user_requests_keep_native_constraints(
+def test_later_recorded_requests_keep_native_constraints(
     installer_history, requests, expected
 ):
     history, snapshot = installer_history

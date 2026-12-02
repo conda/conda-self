@@ -267,9 +267,10 @@ Neither operation merges environments.
 User requests come from conda's history. Missing history is filled from installed
 top-level user packages, excluding installer packages and their dependencies.
 When the installer snapshot matches the original installer history entry, that
-entry's requests are excluded. Later explicit requests and their constraints
-remain, even for installer-provided packages. If the original installer entry
-cannot be identified, existing recorded requests are kept.
+entry's requests are excluded. Later explicit requests recorded in conda's
+history and their constraints remain, even for installer-provided packages.
+If the original installer entry cannot be identified, existing recorded
+requests are kept.
 
 Applications that depend on conda or a plugin remain
 in the request list. If the proposed result omits a selected user package or
