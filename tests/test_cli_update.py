@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 from subprocess import CompletedProcess
 from typing import TYPE_CHECKING
 
@@ -61,6 +62,13 @@ def test_update_plugin_invalid(conda_cli: CondaCLIFixture):
             None,
             id="all",
         ),
+        pytest.param(
+            ("--allow-channel-changes", "--quiet"),
+            ("--quiet", "--update-deps", "conda"),
+            ("--update-specs", "--all"),
+            None,
+            id="allow-channel-changes",
+        ),
     ),
 )
 def test_update_output_options(
@@ -72,9 +80,13 @@ def test_update_output_options(
     monkeypatch: MonkeyPatch,
 ) -> None:
     commands: list[list[str]] = []
+    environments: list[dict[str, str]] = []
+    monkeypatch.setenv("CONDA_SELF_CHECK_CHANNEL_CHANGES", "0")
+    monkeypatch.setenv("CONDA_SELF_ALLOW_CHANNEL_CHANGES", "1")
 
     def run(command: list[str], **kwargs) -> CompletedProcess[str]:
         commands.append(command)
+        environments.append(kwargs["env"])
         if expected_json is not None:
             print(json.dumps(expected_json))
         return CompletedProcess(command, 0)
@@ -82,6 +94,13 @@ def test_update_output_options(
     monkeypatch.setattr("conda_self.install.run", run)
 
     out, _err, _exc = conda_cli("self", "update", *extra_args)
+
+    assert environments[0]["CONDA_SELF_CHECK_CHANNEL_CHANGES"] == "1"
+    assert environments[0]["CONDA_SELF_ALLOW_CHANNEL_CHANGES"] == (
+        "1" if "--allow-channel-changes" in extra_args else "0"
+    )
+    assert os.environ["CONDA_SELF_CHECK_CHANNEL_CHANGES"] == "0"
+    assert os.environ["CONDA_SELF_ALLOW_CHANNEL_CHANGES"] == "1"
 
     if expected_json is None:
         assert out == ""
@@ -97,22 +116,25 @@ def test_update_output_options(
 
 
 @pytest.mark.parametrize(
-    ("kwargs", "expected_flag", "unexpected_flags"),
+    ("update_dependencies", "update_all", "expected_flag", "unexpected_flags"),
     (
         pytest.param(
-            {"update_dependencies": True},
+            True,
+            False,
             "--update-deps",
             ("--update-specs", "--all"),
             id="update-deps",
         ),
         pytest.param(
-            {"update_all": True},
+            False,
+            True,
             "--all",
             ("--update-specs", "--update-deps"),
             id="all",
         ),
         pytest.param(
-            {},
+            False,
+            False,
             "--update-specs",
             ("--update-deps", "--all"),
             id="update-specs",
@@ -120,7 +142,8 @@ def test_update_output_options(
     ),
 )
 def test_install_specs_update_flags(
-    kwargs: dict[str, bool],
+    update_dependencies: bool,
+    update_all: bool,
     expected_flag: str,
     unexpected_flags: tuple[str, ...],
     monkeypatch: MonkeyPatch,
@@ -135,7 +158,10 @@ def test_install_specs_update_flags(
 
     monkeypatch.setattr("conda_self.install.run", run)
 
-    assert install_specs_in_protected_env(["conda"], **kwargs) == 0
+    code = install_specs_in_protected_env(
+        ["conda"], update_dependencies=update_dependencies, update_all=update_all
+    )
+    assert code == 0
     assert expected_flag in commands[0]
     for flag in unexpected_flags:
         assert flag not in commands[0]
