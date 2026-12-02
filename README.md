@@ -1,131 +1,52 @@
 # conda-self
 
-Commands to manage your `base` environment safely.
+Maintain conda itself, separately from the Python and packages you use for
+your work.
 
-Requires Python 3.11 or later and conda 26.11.0 or later, or a supported
-development build. See [CONTRIBUTING.md](./CONTRIBUTING.md#with-conda-only)
-for the pinned canary. The Pixi setup builds conda from source to also support
-Python 3.15, which has no canary package yet.
+Conda-self provides commands for updating conda and managing its extensions,
+called plugins. It also helps protect the `base` environment where conda is
+installed from accidental changes.
 
-## `conda self`
+You do not need conda-self to create an environment or start using Python.
+New to conda? Start with
+[conda's getting-started guide](https://docs.conda.io/projects/conda/en/stable/user-guide/getting-started.html).
 
-Manage conda and its plugins in the base environment.
+## Install
 
-```
-$ conda self
-usage: conda self [-V] [-h] {install,remove,reset,update} ...
-
-Manage conda and its plugins in the base environment.
-
-options:
-  -V, --version         Show the 'conda-self' version number and exit.
-  -h, --help            Show this help message and exit.
-
-subcommands:
-  {install,remove,reset,update}
-    install             Install conda plugins in base (pending deprecation).
-                        Use conda plugins install -n base with conda 26.11 or
-                        later.
-    remove              Remove conda plugins from the base environment.
-    reset               Reset the base environment.
-    update              Update conda and all installed conda plugins by default.
-```
-
-### Installing plugins
-
-With conda 26.11.0 or later, install plugins directly into base.
+Use Python 3.11 or later and conda 26.11.0 or later, or a supported
+[development build](./CONTRIBUTING.md#with-conda-only). Install conda-self
+from a configured channel that provides it:
 
 ```bash
-conda plugins install -n base conda-index
+conda plugins install -n base conda-self
+conda self --help
 ```
 
-If base is frozen, conda enforces the freeze. See the
-[CLI reference](docs/reference/cli.md#self-install) for the interactive prompt.
-On older conda versions, use `conda self install conda-index`.
+Installing conda-self does not automatically protect base or move existing
+packages. Protection is a separate operation.
 
-### Custom channels
+## Update conda and its plugins
 
-To use a custom channel for both plugin installation and later updates, add
-it to your configuration before installing the plugin.
-
-```
-conda config --add channels my-channel -n base
-conda plugins install -n base my-plugin
-```
-
-The older `conda self install` command rejects channel-qualified package
-specs such as `conda-forge::my-plugin`.
-
-## Base Environment Protection
-
-To check if your base environment is protected, run:
-
-```
-conda doctor -n base base-protection
-```
-
-To protect your base environment, run:
-
-```
-conda doctor -n base base-protection --fix
-```
-
-This will:
-
-1. Try to save a snapshot of base in conda's explicit format
-2. Clone your current base environment to a new "default" environment
-3. Remove conda packages other than conda, conda-self, configured permanent
-   packages, their dependencies, and installed conda packages named in an
-   available installer snapshot
-4. Mark the base environment as frozen so conda refuses modifications by
-   default
-
-To see all available health checks, run:
-
-```
-conda doctor --list
-```
-
-### Unprotecting base
-
-To remove protection entirely, delete the `conda-meta/frozen` environment
-marker file:
-
-```
-rm "$(conda info --base)/conda-meta/frozen"
-```
-
-To bypass protection for a single command, pass `--override-frozen`. To disable
-frozen-environment checks through configuration, set
-`CONDA_PROTECT_FROZEN_ENVS=false` or add `protect_frozen_envs: false` to your
-`.condarc`.
-
-## Configuration
-
-### Permanent packages
-
-The `current` and `installer-updated` reset modes retain `conda`, `conda-self`,
-installed conda plugins, configured permanent packages, and their dependencies.
-To configure additional permanent packages, add them to the
-`plugins.self_permanent_packages` setting in your `.condarc`:
-
-```yaml
-plugins:
-  self_permanent_packages:
-    - anaconda-anon-usage
-```
-
-Or use `conda config`:
+You can maintain conda while a project environment is active:
 
 ```bash
-conda config --add plugins.self_permanent_packages anaconda-anon-usage
+conda self update --dry-run
+conda self update
 ```
 
-## Installation
+These commands update conda and its installed plugins in base, allowing their
+dependencies to update too. They leave the packages in your active project
+environment unchanged. Use `conda install` for project packages and
+`conda plugins install -n base` for conda plugins.
 
-1. `conda install -n base conda-self`
-2. `conda self --help`
+## Documentation
+
+- [Quick start](https://conda.github.io/conda-self/quickstart/): learn to keep project packages separate from conda maintenance.
+- [Understanding conda-self](https://conda.github.io/conda-self/motivation/): base environments, plugins, and why protection exists.
+- [Protecting base](https://conda.github.io/conda-self/guides/protecting-base/): understand the changes before migrating existing work.
+- [CLI reference](https://conda.github.io/conda-self/reference/cli/) and [configuration](https://conda.github.io/conda-self/configuration/): command options, settings, and limitations.
+- [Resetting base](https://conda.github.io/conda-self/guides/resetting-base/): choose a recovery operation deliberately.
 
 ## Contributing
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md)
+See [CONTRIBUTING.md](./CONTRIBUTING.md), including how to record the VHS demos.

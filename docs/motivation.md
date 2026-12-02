@@ -1,124 +1,108 @@
-# Motivation
+# Understanding conda-self
 
-## What conda-self is
+## Conda and conda-self
 
-conda-self is a conda plugin that manages conda installations
-themselves -- specifically the `base` environment where conda, its
-plugins, and their dependencies live. It provides safe commands to
-install, update, and remove plugins in base, and integrates with
-[conda doctor](inv:conda:std:doc#commands/doctor) to protect base from accidental modification.
+Conda manages the software environments you use for coursework and projects.
+Conda-self helps you maintain conda itself. The name `conda self` means
+"conda managing itself."
 
-The name `conda self` reflects this purpose: conda managing itself.
+You do not need conda-self to install Python or create an environment. If you
+are new to conda, start with its
+[getting-started guide](inv:conda:std:doc#user-guide/getting-started).
 
-## The problem
+## Base and your working environments
 
-The conda `base` environment contains conda itself. This makes it a tempting
-target for installing packages directly, but doing so creates real risks:
+Conda is installed in a special environment called `base`, together with the
+packages it needs to run. Your project can have its own environment containing
+Python and any packages your work requires, such as NumPy or pandas.
 
-- Installing a package with conflicting dependencies can break conda
-- A broken base environment means you cannot use conda to fix it
-- Over time, base accumulates packages that are difficult to untangle
-- `conda install --revision REVISION` can restore a prior environment revision,
-  but it does not select a minimal package set for base or validate conda
-  plugins
+Keeping these environments separate lets you change your project's packages
+without changing conda's dependencies. You can use conda while a project
+environment is active. You do not have to return to base to manage another
+environment or to run `conda self update`.
 
-Many users have experienced the frustration of a broken base
-environment. The usual advice is "don't install anything in base,"
-but conda itself needs
-[plugins](inv:conda:std:doc#dev-guide/plugins/index), such as the solver,
-authentication handlers, or custom subcommands, installed there to be
-discovered.
+| Your goal | Command and target |
+| --- | --- |
+| Install a package for your work | `conda install numpy` in your active project environment |
+| Update conda and its plugins | `conda self update`, which targets the conda installation in base |
+| Add an extension to conda | `conda plugins install -n base conda-spawn`, which installs into base |
 
-## How we got here
+Use `conda self update --conda-only` to update conda without targeting all its
+plugins. The native `conda plugins install` command checks that the requested
+packages provide conda plugins. Use ordinary `conda install` for packages your
+Python code imports.
 
-conda-self evolved through several iterations, shaped by UX testing
-and community feedback:
+## What is a plugin?
 
-1. The project started as a way to protect and manage the base
-   environment. Early versions had a `conda self protect` command
-   that froze base.
+A plugin adds capabilities to conda. For example, conda-spawn adds the
+`conda spawn` command for opening a shell in an environment. Other plugins
+provide solvers, authentication, or environment-file formats.
 
-2. UX testing showed that "protect" did not communicate what the
-   command did -- cloning base to a working environment
-   and locking down the original. The command was renamed to
-   `conda self migrate` (later `conda migrate`).
+A plugin must be installed alongside conda to be discovered. Installing a
+plugin in a project environment does not extend the conda executable in base.
+Conda and its extensions still need maintenance even when you keep all your
+project packages elsewhere.
 
-3. Rather than introducing a new top-level subcommand, the protection
-   logic was integrated into conda's existing health check system via
-   `conda doctor -n base base-protection` and
-   `conda doctor -n base base-protection --fix`. This makes base protection
-   discoverable alongside other environment health checks.
+The {doc}`tutorials/managing-plugins` tutorial demonstrates an extension you
+can use. Plugin authors can read conda's
+[plugin development guide](inv:conda:std:doc#dev-guide/plugins/index).
 
-4. The name `conda self` (rather than `conda base`) was chosen
-   because the plugin manages the conda installation, not just
-   any environment named "base."
+## Why protect base?
 
-5. Reset functionality evolved from removing all conda packages except conda,
-   conda-self, installed conda plugins, configured permanent packages, and
-   their dependencies to supporting installer and base-protection snapshots as
-   well as the current mode.
+Installing project packages in base can introduce dependencies that conflict
+with conda's own requirements. A damaged conda installation can also be unable
+to run the commands needed to repair it.
 
-## Prior art
+Base protection makes ordinary conda commands refuse to change base. Conda-self
+provides explicit commands for the maintenance operations that still belong
+there. This turns advice about keeping environments separate into a safeguard
+against accidental changes.
 
-### Manual discipline
+Protection is optional. Conda-self's installation, update, and removal commands
+also work without it. Protection does not stop programs such as pip or a file
+editor from modifying base.
 
-The most common approach is to simply avoid installing packages in
-base. This works until you need to install a conda plugin, which
-must live in base to be discovered. There is no tooling to enforce
-this discipline.
+## If you already work in base
 
-### conda-protect
+Adopting conda-self does not by itself move your packages or protect base.
+Enabling protection is a separate operation.
 
-An earlier plugin that explored freezing environments to prevent
-accidental modification. conda-self builds on this idea by
-integrating protection directly into conda's health check system
-and providing safe commands for the operations that do need to
-modify base.
+Protection asks your configured conda solver to prepare a fresh environment
+named `default` for your user applications. It shows the proposed packages and
+any version, build, or channel changes before asking for confirmation. The
+new environment can use different package versions from base. Applications
+that depend on conda or a plugin stay in the requests. Migration rejects a
+proposal that omits an application or includes conda or a known plugin in
+`default`.
 
-### Package managers with self-management
+After confirmation, conda-self saves a recovery snapshot, prepares and checks
+`default`, then reduces base to conda, its plugins, and the other packages
+needed to maintain the installation. It preserves ordinary user files. This
+version requires Python packages to be tracked by conda. Pip-installed
+packages, external editable installations, and untracked Python code in
+package directories stop migration before environment changes.
 
-Tools like `rustup` (Rust), `pipx` (Python CLI tools), and
-`brew` (macOS) separate the tool installation from user packages.
-conda-self brings a similar separation to conda: the base
-environment is for conda and its plugins, while user packages
-live in named environments.
+Two other effects are part of the confirmation:
 
-## Design choices
+- If an environment named `default` already exists, accepting its replacement
+  deletes and recreates it. Protection does not merge environments.
+- Protection changes conda's `default_activation_env` setting to the new
+  environment's path. This replaces any previous value in your user
+  configuration. Your current shell still needs explicit activation, and
+  editors or notebooks may need their Python environment reselected.
 
-Plugin installation
-: `conda self install` runs conda in a subprocess so the transaction uses
-  the CLI's frozen-environment and channel settings.
-  See [issue #15](https://github.com/conda/conda-self/issues/15) for the
-  original design discussion.
+Read {doc}`guides/protecting-base` for the procedure and its prerequisites.
 
-  Conda 26.11.0 introduces `conda plugins install`, which checks requested
-  packages before changing the environment. Using that command in
-  `conda self install` avoids installing and then removing a package simply to
-  discover whether it provides a plugin. Conda-self requires these native
-  plugin APIs.
+## Recovery is a separate task
 
-Snapshot-based recovery
-: Snapshots use conda's explicit format and contain an `@EXPLICIT` marker
-  followed by complete package URLs. This is the most reliable way to reproduce
-  an environment state because it bypasses the solver. Reset modes can restore
-  the installer or base-protection snapshot, retain installed versions named
-  by the installer snapshot, or remove every conda package outside the
-  `current` mode's retained set.
+Conda-self saves an exact snapshot of base's conda packages before migration.
+Protection stops if this snapshot cannot be prepared. The snapshot records
+package URLs and any available checksums. It does not back up your project
+files or the complete state of your machine.
 
-Channel configuration over channel-qualified package specs
-: `conda self install conda-forge::pkg` is rejected. Instead,
-  channels are configured via [conda config](inv:conda:std:doc#commands/config), keeping channel
-  settings consistent across install, update, and dependency
-  resolution.
+An exact reset can downgrade packages and remove plugins not recorded in the
+snapshot, including conda-self. It requires conda to still be runnable and the
+required packages to be available. See {doc}`guides/resetting-base` before
+choosing a reset mode.
 
-Health checks over custom subcommands
-: Base protection is implemented as a `conda doctor` health check
-  rather than a standalone `conda self protect` or `conda migrate`
-  command. This makes it discoverable via `conda doctor --list` and
-  follows the pattern conda already provides for environment
-  maintenance.
-
-## Project status
-
-conda-self graduated from conda-incubator to the conda organization in 2026.
-See [issue #89](https://github.com/conda/conda-self/issues/89) for details.
+For implementation choices, see {doc}`features`.

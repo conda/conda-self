@@ -1,43 +1,88 @@
 Source demos/_settings.tape
+Env TMPDIR "/tmp"
 
 Output demos/quickstart.gif
+Output demos/quickstart.mp4
 
 Hide
 Type `source demos/_setup.sh`
 Enter
-Wait /\$/
-# Pre-update conda before installing the plugin
-Type `conda update --yes --quiet --override-frozen conda 2>&1 | tail -1`
-Enter
-Wait /\$/
+Wait /\$\s*$/
 Type "clear"
 Enter
-Wait /\$/
+Wait /\$\s*$/
 Show
 
-Type "# Check base environment protection"
+Type "# A working environment for Python"
 Enter
-Sleep 500ms
+Type@60ms "conda create --name self-demo python"
+Enter
+Wait /Proceed/
+Sleep 1s
+Enter
+Wait /\$\s*$/
+Type@60ms "conda activate self-demo"
+Enter
+Wait /\$\s*$/
+Sleep 1s
 
-Type@80ms "conda doctor -n base base-protection"
+Type "# Install a package for your work"
 Enter
-Wait /\$/
+Type@60ms "conda install numpy"
+Enter
+Wait /Proceed/
+Sleep 1s
+Enter
+Wait /\$\s*$/
+Hide
+Type "clear"
+Enter
+Wait /\$\s*$/
+Show
+Type@60ms `python -c "import numpy; print(numpy.__version__)"`
+Enter
+Wait /\$\s*$/
 Sleep 2s
 
-Type "# Install a plugin"
+Hide
+Type `conda list -n self-demo --explicit > "$DEMO_ROOT/before.txt"`
 Enter
-Sleep 500ms
+Wait /\$\s*$/
+Type "clear"
+Enter
+Wait /\$\s*$/
+Show
 
-Type@80ms "conda self install --yes conda-spawn"
+Type "# Preview updates to conda and its plugins"
 Enter
-Wait /\$/
+Type@60ms "conda self update --dry-run"
+Enter
+Wait /\$\s*$/
+Sleep 2s
+Type@60ms "conda self update --yes"
+Enter
+Wait /\$\s*$/
+Sleep 2s
+
+Hide
+Type `test "$?" -eq 0 || exit 1`
+Enter
+Wait /\$\s*$/
+Type "clear"
+Enter
+Wait /\$\s*$/
+Show
+Type "# Your working environment is unchanged"
+Enter
+Type@60ms `python -c "import numpy; print(numpy.__version__)"`
+Enter
+Wait /\$\s*$/
 Sleep 3s
 
-Type "# Reset base to the exact installer snapshot"
+Hide
+Type `conda list -n self-demo --explicit > "$DEMO_ROOT/after.txt" && diff "$DEMO_ROOT/before.txt" "$DEMO_ROOT/after.txt" || exit 1`
 Enter
-Sleep 500ms
-
-Type@80ms "conda self reset --yes --snapshot installer-exact"
+Wait /\$\s*$/
+Type "exit"
 Enter
-Wait /\$/
-Sleep 3s
+Sleep 1s

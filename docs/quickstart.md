@@ -1,98 +1,99 @@
 # Quick start
 
-This guide uses native conda to install a plugin and conda-self to protect
-and maintain base.
+In this tutorial, you will install a package in a working environment and then
+maintain conda separately. By the end, you will know which commands affect your
+work and which affect conda itself.
 
-## Prerequisites
+## Before you start
 
-- Use Python 3.11 or later and conda 26.11.0 or later, or a supported
-  development build from the [contributor setup](https://github.com/conda/conda-self/blob/main/CONTRIBUTING.md#with-conda-only).
-- Install conda-self in base.
+You need Python 3.11 or later and conda 26.11.0 or later, or a supported
+[development build](https://github.com/conda/conda-self/blob/main/CONTRIBUTING.md#with-conda-only).
+Use a terminal with conda's shell integration enabled. If this is your first
+time using conda, follow its
+[getting-started guide](inv:conda:std:doc#user-guide/getting-started) first.
 
-## Protect your base environment
-
-![Base protection demo](../demos/base-protection.gif)
-
-If your installer already protected base, skip to {ref}`quickstart-install-plugin`.
-Otherwise, check whether base is protected with
-[conda doctor](inv:conda:std:doc#commands/doctor).
+Install conda-self in base using a configured channel that provides it:
 
 ```bash
-conda doctor -n base base-protection
+conda plugins install -n base conda-self
 ```
 
-For an unprotected base, enable protection with this command.
+This tutorial uses a new environment named `self-demo`. If you already have
+one with that name, choose an unused name and substitute it throughout.
+You do not need to protect base or move any existing packages for this tutorial.
+
+![Install NumPy in self-demo and maintain conda without changing the working environment](../demos/quickstart.gif)
+
+{download}`Watch the MP4 recording <../demos/quickstart.mp4>`.
+
+## Create a place for your work
+
+Create an environment containing Python:
 
 ```bash
-conda doctor -n base base-protection --fix
+conda create --name self-demo python
 ```
 
-This does four things:
-
-1. Uses your configured solver to plan `default` and shows both final package
-   sets, including version, build, and channel changes
-2. After confirmation, saves a recovery snapshot, prepares `default` with the
-   approved packages and your user files, and checks the result
-3. Retains conda, its plugins, configured permanent packages, installer-snapshot
-   packages, and their dependencies in base
-4. Marks base as frozen so regular conda commands refuse to modify it unless
-   `--override-frozen` is passed
-
-Versions in `default` can differ from those in base. External Python packages
-and external editable installs must be handled before migration. See
-{doc}`tutorials/protecting-base` for supported inputs and recovery.
-
-(quickstart-install-plugin)=
-## Install a plugin
-
-With conda 26.11.0 or later, use the native command to install `conda-index`
-into base. Conda checks that the package provides a plugin before installing it.
+Conda shows the packages it will install. Review the list and accept the
+confirmation prompt. Then activate your new environment:
 
 ```bash
-conda plugins install -n base conda-index
+conda activate self-demo
 ```
 
-For frozen base, see the {doc}`reference/cli` for the prompt and version
-details.
+Your prompt normally shows `(self-demo)`. Commands such as `python` now use
+this environment rather than base.
 
-## Update conda and plugins
+## Install a project package
+
+Use an ordinary conda command to install NumPy:
+
+```bash
+conda install numpy
+```
+
+Accept the proposed installation, then check that Python can import it:
+
+```bash
+python -c "import numpy; print(numpy.__version__)"
+```
+
+You should see a NumPy version number. Its exact value depends on the packages
+available from your configured channels.
+
+## Maintain conda itself
+
+Leave `self-demo` active. Preview an update to conda and its installed plugins:
+
+```bash
+conda self update --dry-run
+```
+
+This targets conda and its installed plugins in base and allows their
+dependencies to update. The packages in `self-demo` stay unchanged. Review the
+proposed changes, then run the update:
 
 ```bash
 conda self update
 ```
 
-This updates conda and all installed conda plugins, allowing their dependencies
-to update too. To target only conda and its dependencies, use
-`conda self update --conda-only` instead.
+Accept the confirmation if conda proposes changes. A message saying the
+requested packages are already installed is also a successful result. If the
+update would move packages to different channels, conda-self asks for separate
+confirmation. See {doc}`reference/cli` for the update options.
 
-## Remove a plugin
+## Check your working environment
 
-![Remove plugin demo](../demos/remove.gif)
-
-```bash
-conda self remove conda-index
-```
-
-Conda-self protects conda, conda-self, configured permanent packages, and their
-dependencies from direct removal requests unless `--force` is passed. Conda's
-own transaction checks still apply.
-
-## Reset base
-
-![Reset demo](../demos/reset.gif)
-
-If something goes wrong, automatically select a reset mode:
+Run the same Python command again:
 
 ```bash
-conda self reset
+python -c "import numpy; print(numpy.__version__)"
 ```
 
-## Next steps
+NumPy still imports in `self-demo`, with the same version as before. You used
+`conda install` for your working environment and `conda self update` for the
+conda installation. You can continue using `self-demo` for experiments.
 
-- {doc}`tutorials/protecting-base` -- A deeper walkthrough of base
-  protection and what happens under the hood
-- {doc}`tutorials/managing-plugins` -- Install, update, and remove
-  plugins with confidence
-- {doc}`features` -- How base protection, snapshots, and plugin
-  validation work
-- {doc}`reference/cli` -- Every command and flag
+To learn about extending conda, follow {doc}`tutorials/managing-plugins`.
+If you previously worked in base, read {doc}`guides/protecting-base` before
+enabling protection. For more context, see {doc}`motivation`.

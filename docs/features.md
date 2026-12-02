@@ -1,167 +1,101 @@
-# Features
+# How conda-self works
 
-An overview of what conda-self provides and how the pieces fit
-together.
+This page explains the implementation choices behind conda-self. For the
+distinction between conda, project environments, and plugins, start with
+{doc}`motivation`. Exact command behaviour is documented in {doc}`reference/cli`.
 
 ## Base environment protection
 
-The base environment contains conda itself. Installing arbitrary packages into
-base risks breaking conda. conda-self provides a health check that protects
-base:
+Protection uses your configured conda solver to plan a fresh `default`
+environment from your installed user package requests. Conda's history supplies
+the requests. When history is missing, conda-self infers top-level user packages
+from the installed dependencies. Applications that depend on conda or a plugin
+remain requested, so they cannot silently disappear from the plan.
 
-```bash
-conda doctor -n base base-protection --fix
-```
+The preview shows both final package sets and version, build, and channel
+changes. Default's versions can differ from base. After confirmation,
+conda-self saves an exact recovery snapshot of base, installs the approved
+package choices without another solve, and preserves ordinary user files.
+It checks the prepared environment before resetting base. A missing requested
+application, an unexpected conda plugin, or a failed snapshot stops migration.
 
-This:
+Base retains conda, conda-self, installed plugins, configured permanent
+packages, installed packages named in an available installer snapshot, and
+their current dependencies. Once `default` is ready and base has been reset,
+protection freezes base and changes conda's default activation target to the
+new environment's path.
 
-1. **Plans default** with your configured conda solver, using your installed
-   user package requests and their dependencies
-2. **Shows the migration plan** before confirmation, including both final
-   package sets and version, build, and channel changes
-3. **Saves a recovery snapshot** to `conda-meta/base-protection-state.explicit.txt`
-   before changing environments
-4. **Prepares default** with the approved packages and preserves user files.
-   It checks the result before resetting base
-5. **Resets base** to conda, conda-self, installed plugins, configured permanent
-   packages, installed installer-snapshot packages, and their current dependencies
-6. **Marks base as frozen** and selects default for automatic activation
+This version supports Python packages tracked by conda. External packages,
+external editable installations, and untracked Python code in package
+directories stop migration before environment changes. They need a separate
+environment setup.
 
-Default's versions can differ from base. The approved package choices are reused
-without another solve. Migration refuses a result that omits a selected user
-package or includes conda or a known conda plugin. It also stops if the recovery
-snapshot cannot be prepared or the destination does not match the plan. See
-{doc}`tutorials/protecting-base` for supported inputs and recovery.
+Freezing uses conda's existing environment protection mechanism. Ordinary
+conda commands refuse modifications, and the marker's message points readers
+to `conda self --help`. Explicit overrides remain possible. Programs that do
+not use conda's checks can still modify files.
 
-Regular conda commands refuse to modify the frozen base environment unless
-`--override-frozen` is passed. `conda self update` and `conda self remove` pass
-that option to conda.
+See {doc}`guides/protecting-base` for the procedure and
+{doc}`configuration` for settings and snapshot files.
 
-### Checking protection status
+## Package operations and conda's checks
 
-```bash
-conda doctor -n base base-protection
-```
+Conda-self requires the native plugin APIs introduced in conda 26.11.0.
+`conda self install` delegates to `conda plugins install` and is pending
+deprecation. Native conda handles plugin validation and frozen-environment
+permission for installation. Accepting the usual package prompt with `--yes`
+does not grant permission to modify a frozen base.
 
-This reports whether base is currently protected.
-
-## Plugin management
-
-### Install
-
-With conda 26.11.0 or later, use the native command to install plugins in base.
-
-```bash
-conda plugins install -n base conda-index
-```
-
-If base is frozen, conda handles the freeze check. The pending-deprecation
-`conda self install` command delegates to the same native command.
-
-### Update
-
-![Update plugins](../demos/update.gif)
-
-```bash
-conda self update                    # conda and all installed conda plugins
-conda self update --conda-only        # conda and its dependencies
-conda self update --plugin conda-index
-conda self update --all              # explicitly request the default
-conda self update --force-reinstall
-```
+`conda self update` and `conda self remove` run conda subprocesses targeting
+the installation running conda, independently of an active project environment.
+They pass `--override-frozen` for these maintenance operations. Conda's other
+transaction checks, dependency resolution, channel settings, and reporting
+still apply.
 
 Bare `conda self update` and `--all` target conda and all installed conda
-plugins, not every package in base. All modes use `conda install --update-deps`
-so conda can update dependencies of the requested packages. Use `--conda-only`
-to retain the previous default behavior.
-
-### Remove
-
-![Remove a plugin](../demos/remove.gif)
-
-```bash
-conda self remove conda-index
-```
-
-Conda-self protects conda, conda-self, packages listed in
-`plugins.self_permanent_packages`, and their dependencies from direct removal
-requests unless `--force` is passed. Conda's own transaction checks still
-apply.
-
-## Snapshots and reset
-
-Before enabling base protection, conda-self saves a snapshot of the
-pre-protection state. Migration stops before changing environments if the
-snapshot cannot be prepared. Use this snapshot to restore base:
-
-```bash
-conda self reset                              # auto-detect the reset mode
-conda self reset --snapshot installer-exact    # restore exact installer state
-conda self reset --snapshot installer-updated  # retain installed versions
-conda self reset --snapshot base-protection    # restore protection snapshot
-conda self reset --snapshot current           # remove all other conda packages
-```
-
-Without `--snapshot`, conda-self selects `base-protection` when that
-snapshot exists, otherwise `installer-updated` when the installer snapshot
-exists, and otherwise `current`. Automatic reset does not select the
-`installer-exact` mode because an exact reset may downgrade packages.
-
-`installer-exact` and `base-protection` can reuse an installed conda package when
-its package URL and any recorded checksum match the corresponding values in the
-snapshot. For every other conda package, conda makes it available in a
-package cache, downloading, verifying, and extracting it as needed.
-`installer-updated` retains currently installed conda packages whose names
-appear in the installer snapshot. It also retains conda, conda-self, installed
-conda plugins, configured permanent packages, and their dependencies, so it is
-not a substitute for an exact reset when removing an accidentally installed
-plugin. This mode does not update packages or install missing packages.
-
-The bare `--snapshot installer` option reports a migration error before
-confirmation or environment changes. Replace it with `installer-exact` to
-restore the recorded packages, or `installer-updated` to retain their currently
-installed versions. See {doc}`guides/resetting-base` for details and exact-reset
-limitations.
-
-Snapshots are stored in conda's explicit format in `conda-meta/`. Each file
-contains an `@EXPLICIT` marker followed by complete package URLs:
-
-- `base-protection-state.explicit.txt` -- saved by
-  `conda doctor -n base base-protection --fix` before migration
-- `initial-state.explicit.txt` -- saved by the installer (if available)
-
-## Health check integration
-
-conda-self registers a `base-protection` health check with conda's
-[conda doctor](inv:conda:std:doc#commands/doctor) system:
-
-```bash
-conda doctor --list              # see all health checks
-conda doctor -n base base-protection     # check protection status
-conda doctor -n base base-protection --fix  # enable protection
-```
-
-This uses conda's `conda_health_checks` plugin hook, so the health
-check appears alongside any other registered checks.
+plugins, including conda-self when installed as a conda package. They do not
+target unrelated packages in base. `--conda-only` targets conda, and `--plugin`
+targets one installed plugin. Dependencies can change in every mode.
 
 ## Plugin validation
 
-`conda plugins install` checks the requested packages before changing the
-environment. `conda self install` delegates to this native command and uses
-the same validation.
+`conda plugins install` checks that the requested packages provide plugins
+before changing the environment. The pending-deprecation `conda self install`
+command uses the same validation. Native conda reads package metadata, so
+third-party plugins do not need to appear in a conda-self allowlist.
 
-## Permanent packages
+## Snapshots and reset
 
-The `plugins.self_permanent_packages` setting configures packages protected
-from `conda self remove` and retained by the `current` and `installer-updated`
-reset modes. Exact snapshot modes may remove them when they are absent from the
-selected snapshot.
+Snapshots use conda's explicit format, containing complete package URLs and
+an `@EXPLICIT` marker. Exact reset modes restore the recorded conda package
+set without asking the solver to choose new versions. They can reuse matching
+installed packages or retrieve required packages from caches and recorded URLs.
 
-Configure it in the [`.condarc` configuration file](inv:conda:std:doc#configuration):
+The other reset modes retain selected installed packages. In particular,
+`installer-updated` does not update anything or install missing packages. It
+retains installed versions of installer packages, together with conda,
+conda-self, plugins, permanent packages, and their dependencies.
 
-```yaml
-plugins:
-  self_permanent_packages:
-    - pip
-    - setuptools
-```
+Automatic mode selection avoids an exact installer reset because it may
+downgrade packages. Exact modes may also remove plugins or permanent packages
+absent from their snapshot. The {doc}`guides/resetting-base` guide helps choose
+the appropriate operation. {doc}`reference/cli` describes mode selection and
+failure behaviour.
+
+## Channel configuration
+
+Configuring channels makes them available to future plugin installations and
+updates. The legacy `conda self install` command rejects channel-qualified
+specs such as `conda-forge::my-plugin` because that one-time channel choice
+would not configure later updates. The native `conda plugins install` command
+accepts channel-qualified specs.
+
+`conda self update` checks the proposed transaction for channel changes and
+asks for separate confirmation. Non-interactive updates need an explicit
+`--allow-channel-changes` flag to permit them. See {doc}`reference/cli` for the
+confirmation rules and {doc}`guides/custom-channels` for channel configuration.
+
+## Health check integration
+
+Base protection is registered with `conda doctor`, alongside other environment
+health checks. This reuses conda's inspection and repair workflow.

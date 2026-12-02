@@ -1,111 +1,83 @@
 # conda-self
 
-Manage conda and its plugins in the `base` environment.
+Maintain conda itself, separately from the Python and packages you use for
+your work.
 
-conda-self provides commands to install, update, and remove
-[conda plugins](inv:conda:std:doc#dev-guide/plugins/index)
-in a protected base environment. It integrates with
-[conda doctor](inv:conda:std:doc#commands/doctor) to set up base
-protection -- preparing a `default` environment for your user packages,
-retaining conda and its plugins in base, and marking base as frozen so
-regular conda commands refuse to modify it unless
-`--override-frozen` is passed.
+Conda-self provides commands for updating conda and managing its extensions,
+called plugins. It also helps protect the `base` environment where conda is
+installed from accidental changes.
 
-## Quick example
+You do not need conda-self to create an environment or start using Python.
+If you are new to conda, begin with its
+[getting-started guide](inv:conda:std:doc#user-guide/getting-started).
 
-Conda-self requires Python 3.11 or later and conda 26.11.0 or later,
-or a supported development build as described in the
-[contributor setup](https://github.com/conda/conda-self/blob/main/CONTRIBUTING.md#with-conda-only).
-See the {doc}`reference/cli` for how conda handles a frozen base.
+## Install
+
+Use Python 3.11 or later and conda 26.11.0 or later, or a supported
+[development build](https://github.com/conda/conda-self/blob/main/CONTRIBUTING.md#with-conda-only).
+Install conda-self from a configured channel that provides it:
 
 ```bash
-# Protect base if the installer hasn't already done so
-$ conda doctor -n base base-protection --fix
-
-# Install a plugin in the protected base environment
-$ conda plugins install -n base conda-index
-
-# Update conda and all installed conda plugins
-$ conda self update
-
-# Remove a plugin
-$ conda self remove conda-index
-
-# Reset base if things go wrong
-$ conda self reset
+conda plugins install -n base conda-self
 ```
 
-:::{dropdown} Watch the quick start with the older install command
-![Quick start with conda self install](../demos/quickstart.gif)
-:::
+Installation does not automatically protect base or move packages. If you
+already use base for your work, read {doc}`guides/protecting-base` before
+enabling protection.
 
-## What it does
+## Project packages and conda maintenance
 
-`conda self` keeps your base environment minimal and stable:
+Use regular conda commands to install Python and packages in a working
+environment. Use `conda self` to maintain conda and its plugins in base.
+Install conda plugins with `conda plugins install -n base`.
 
-1. **Base protection** -- `conda doctor -n base base-protection --fix` solves
-   a `default` environment for your user packages, shows the proposed changes,
-   and prepares it before resetting and freezing base
-2. **Plugin management** -- `conda self update` and `conda self remove`
-   maintain plugins in protected base. For installation, use
-   `conda plugins install`
-3. **Reset** -- `conda self reset` restores base from an installer or
-   base-protection snapshot, or removes conda packages not retained by `current`
+![Create a working environment, use NumPy, and update conda and its plugins separately](../demos/quickstart.gif)
 
-## Navigation
+{download}`Watch the MP4 recording <../demos/quickstart.mp4>` or follow the
+copyable commands in the {doc}`quickstart` tutorial.
 
-:::::::{grid} 1 1 2 2
+## Find your next step
+
+::::::{grid} 1 1 2 2
 :gutter: 3
 
-::::::{grid-item-card} {octicon}`rocket;1em` Getting started
-:link: quickstart
-:link-type: doc
-
-Protect your base environment and manage plugins in under a minute.
-::::::
-
-::::::{grid-item-card} {octicon}`mortar-board;1em` Tutorials
+:::::{grid-item-card} Tutorials
 :link: tutorials/index
 :link-type: doc
 
-Step-by-step guides for protecting base, managing plugins, and more.
-::::::
+Learn to maintain conda separately from your work, then try a conda plugin.
+:::::
 
-::::::{grid-item-card} {octicon}`star;1em` Features
-:link: features
+:::::{grid-item-card} How-to guides
+:link: guides/protecting-base
 :link-type: doc
 
-Base protection, plugin validation, snapshots, and health checks.
-::::::
+Protect an existing base environment and continue using your packages.
+:::::
 
-::::::{grid-item-card} {octicon}`gear;1em` Configuration
-:link: configuration
-:link-type: doc
-
-Settings, snapshot files, and environment variables.
-::::::
-
-::::::{grid-item-card} {octicon}`terminal;1em` CLI reference
+:::::{grid-item-card} Reference
 :link: reference/cli
 :link-type: doc
 
-Every `conda self` subcommand and `conda doctor` integration.
-::::::
+Look up command options, exact behavior, settings, and limitations.
+:::::
 
-::::::{grid-item-card} {octicon}`light-bulb;1em` Motivation
+:::::{grid-item-card} Explanation
 :link: motivation
 :link-type: doc
 
-Why conda-self exists and how it keeps base safe.
+Understand base, working environments, plugins, and the reasons for protection.
+:::::
+
 ::::::
 
-:::::::
+For other maintenance tasks, see {doc}`guides/custom-channels` and
+{doc}`guides/resetting-base`. These are not prerequisites for getting started.
 
 ```{toctree}
 :hidden:
 :caption: Tutorials
 
-quickstart
 tutorials/index
 ```
 
@@ -113,6 +85,7 @@ tutorials/index
 :hidden:
 :caption: How-to guides
 
+guides/protecting-base
 guides/resetting-base
 guides/custom-channels
 ```
@@ -129,8 +102,8 @@ configuration
 :hidden:
 :caption: Explanation
 
-features
 motivation
+features
 ```
 
 ```{toctree}

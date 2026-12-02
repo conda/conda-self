@@ -1,34 +1,61 @@
 Source demos/_settings.tape
+Env TMPDIR "/tmp"
+Env SHELL "/bin/bash"
 
 Output demos/install-plugin.gif
+Output demos/install-plugin.mp4
 
 Hide
 Type `source demos/_setup.sh`
 Enter
-Wait /\$/
-# Pre-update conda before installing the plugin
-Type `conda update --yes --quiet --override-frozen conda 2>&1 | tail -1`
+Wait /\$\s*$/
+Type `conda create --name self-demo python --yes > "$DEMO_ROOT/prepare.log" 2>&1 || exit 1`
 Enter
-Wait /\$/
+Wait /\$\s*$/
+Type `printf 'PS1=%q\n' "$PS1" > "$HOME/.bash_profile"`
+Enter
+Wait /\$\s*$/
 Type "clear"
 Enter
-Wait /\$/
+Wait /\$\s*$/
 Show
 
-Type "# Install a conda plugin into the base environment"
+Type "# Install a plugin for conda"
 Enter
-Sleep 500ms
+Type@60ms "conda plugins install -n base conda-spawn"
+Enter
+Wait /Proceed/
+Sleep 2s
+Type "y"
+Enter
+Wait /\$\s*$/
+Sleep 2s
 
-Type@80ms "conda self install --yes conda-spawn"
+Hide
+Type "clear"
 Enter
-Wait /\$/
+Wait /\$\s*$/
+Show
+Type "# Open a child shell in your working environment"
+Enter
+Type@60ms "conda spawn self-demo"
+Enter
+Wait /\(self-demo\).*\$$/
+Type@60ms "python --version"
+Enter
+Wait /\$\s*$/
+Sleep 2s
+Type "# Return to the original shell"
+Enter
+Type@60ms "exit"
+Enter
+Wait /\$\s*$/
 Sleep 3s
 
-Type "# Channel-qualified package specs are rejected"
+Hide
+Type `conda run -n self-demo python --version > "$DEMO_ROOT/python.log" && conda spawn --help > "$DEMO_ROOT/plugin.log" || exit 1`
 Enter
-Sleep 500ms
-
-Type@80ms "conda self install conda-forge::some-plugin"
+Wait /\$\s*$/
+Type "exit"
 Enter
-Wait /\$/
-Sleep 3s
+Sleep 1s

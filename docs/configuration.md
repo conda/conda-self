@@ -38,12 +38,29 @@ complete package URLs.
 | `base-protection-state.explicit.txt` | `conda doctor -n base base-protection --fix` | Required pre-protection recovery snapshot |
 | `initial-state.explicit.txt` | Installer (e.g. Miniforge) | Original installer state |
 
-These files are used by `conda self reset --snapshot <type>` to
-restore base without running the solver. `base-protection` and
-`installer-exact` reuse an installed package only when its package URL and any
-checksum match the corresponding values in the snapshot. `installer-updated`
+The exact reset modes, `base-protection` and `installer-exact`, use these files
+to restore the recorded conda package set without running the solver. They
+reuse an installed package only when its package URL and any recorded checksum
+match the corresponding values in the snapshot. `installer-updated`
 uses `initial-state.explicit.txt` only to select the installed conda package
 names to retain. It does not update packages or install missing packages.
+
+Protection requires a usable recovery snapshot before it changes environments.
+If export fails, migration stops. The snapshot records conda packages, not
+project files or external Python installations.
+
+## Default activation environment
+
+`default_activation_env` is a conda setting, not a conda-self plugin setting.
+Successful base protection writes the new `default` environment's path to
+this setting in the user configuration, replacing any previous value and
+preserving unrelated settings.
+
+Bare `conda activate` uses the configured default activation target. Automatic
+activation when a new shell starts is separately controlled by conda's
+`auto_activate` setting. Changing the target does not switch the current shell
+or update an editor's selected interpreter. Activate `default` explicitly to
+continue working there after protection.
 
 ## Constants
 
@@ -56,14 +73,13 @@ names to retain. It does not update packages or install missing packages.
 
 ## Environment variables
 
-conda-self does not define its own environment variables. It respects
-all standard conda environment variables, including:
+Conda-self uses standard conda environment variables, including:
 
 `CONDA_CHANNELS`
-: Override configured channels for plugin installation.
+: Override configured channels for conda package operations.
 
 `CONDA_DRY_RUN`
-: Enable dry-run mode for all operations.
+: Enable conda's dry-run setting.
 
 `CONDA_JSON`
-: Enable JSON output for all operations.
+: Select conda's JSON output mode.

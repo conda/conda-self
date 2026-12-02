@@ -1,34 +1,48 @@
 Source demos/_settings.tape
+Env TMPDIR "/tmp"
 
 Output demos/remove.gif
+Output demos/remove.mp4
 
 Hide
 Type `source demos/_setup.sh`
 Enter
-Wait /\$/
-# Install a plugin so we can demonstrate removing it
-Type `conda self install --yes --quiet conda-build 2>&1 | tail -1`
+Wait /\$\s*$/
+Type `conda create --name self-demo python --yes > "$DEMO_ROOT/prepare.log" 2>&1 && conda plugins install -n base --yes conda-spawn >> "$DEMO_ROOT/prepare.log" 2>&1 || exit 1`
 Enter
-Wait /\$/
+Wait /\$\s*$/
 Type "clear"
 Enter
-Wait /\$/
+Wait /\$\s*$/
 Show
 
-Type "# Remove a plugin from the base environment"
+Type "# Remove the extension to conda"
 Enter
-Sleep 500ms
+Type@60ms "conda self remove conda-spawn"
+Enter
+Wait /\[n\]/
+Sleep 2s
+Type "y"
+Enter
+Wait /\$\s*$/
+Sleep 2s
 
-Type@80ms "conda self remove --yes conda-build"
+Hide
+Type "clear"
 Enter
-Wait /\$/
+Wait /\$\s*$/
+Show
+Type "# Your working environment is still available"
+Enter
+Type@60ms "conda run -n self-demo python --version"
+Enter
+Wait /\$\s*$/
 Sleep 3s
 
-Type "# conda-self rejects removal of conda without --force"
+Hide
+Type `conda list -n base --json | python -c 'import json, sys; assert all(p["name"] != "conda-spawn" for p in json.load(sys.stdin))' || exit 1`
 Enter
-Sleep 500ms
-
-Type@80ms "conda self remove conda"
+Wait /\$\s*$/
+Type "exit"
 Enter
-Wait /\$/
-Sleep 3s
+Sleep 1s
