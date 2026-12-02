@@ -15,17 +15,23 @@ conda doctor -n base base-protection --fix
 
 This:
 
-1. **Attempts to save a snapshot** of base in conda's explicit format to
-   `conda-meta/base-protection-state.explicit.txt`. The file contains an
-   `@EXPLICIT` marker followed by complete package URLs. Protection continues
-   without the snapshot when base cannot be exported in this format
-2. **Clones** the current base to a `default` environment, preserving all your
-   packages for continued use
-3. **Removes conda packages** other than conda, conda-self, configured permanent
-   packages, their dependencies, and installed conda packages named in an
-   available installer snapshot
-4. **Marks** base as frozen by writing the `conda-meta/frozen` environment
-   marker file
+1. **Plans default** with your configured conda solver, using your installed
+   user package requests and their dependencies
+2. **Shows the migration plan** before confirmation, including both final
+   package sets and version, build, and channel changes
+3. **Saves a recovery snapshot** to `conda-meta/base-protection-state.explicit.txt`
+   before changing environments
+4. **Prepares default** with the approved packages and preserves user files.
+   It checks the result before resetting base
+5. **Resets base** to conda, conda-self, installed plugins, configured permanent
+   packages, installed installer-snapshot packages, and their current dependencies
+6. **Marks base as frozen** and selects default for automatic activation
+
+Default's versions can differ from base. The approved package choices are reused
+without another solve. Migration refuses a result that omits a selected user
+package or includes conda or a known conda plugin. It also stops if the recovery
+snapshot cannot be prepared or the destination does not match the plan. See
+{doc}`tutorials/protecting-base` for supported inputs and recovery.
 
 Regular conda commands refuse to modify the frozen base environment unless
 `--override-frozen` is passed. `conda self update` and `conda self remove` pass
@@ -49,8 +55,8 @@ With conda 26.11.0 or later, use the native command to install plugins in base.
 conda plugins install -n base conda-index
 ```
 
-If base is frozen, conda handles the freeze check. On older conda versions,
-use `conda self install conda-index`.
+If base is frozen, conda handles the freeze check. The pending-deprecation
+`conda self install` command delegates to the same native command.
 
 ### Update
 
@@ -84,8 +90,9 @@ apply.
 
 ## Snapshots and reset
 
-When base protection is enabled, conda-self tries to save a snapshot of the
-pre-protection state. When export succeeds, this snapshot can restore base:
+Before enabling base protection, conda-self saves a snapshot of the
+pre-protection state. Migration stops before changing environments if the
+snapshot cannot be prepared. Use this snapshot to restore base:
 
 ```bash
 conda self reset                              # auto-detect the reset mode
@@ -120,7 +127,7 @@ Snapshots are stored in conda's explicit format in `conda-meta/`. Each file
 contains an `@EXPLICIT` marker followed by complete package URLs:
 
 - `base-protection-state.explicit.txt` -- saved by
-  `conda doctor -n base base-protection --fix` when base can be exported
+  `conda doctor -n base base-protection --fix` before migration
 - `initial-state.explicit.txt` -- saved by the installer (if available)
 
 ## Health check integration
@@ -139,11 +146,9 @@ check appears alongside any other registered checks.
 
 ## Plugin validation
 
-On conda 26.11.0 or later, `conda plugins install` checks the requested
-packages before changing the environment. `conda self install` uses the same
-check when the native command is available. On older conda versions,
-conda-self checks entry points after installation and removes requested
-packages that lack a `conda` entry point. Their dependencies may remain.
+`conda plugins install` checks the requested packages before changing the
+environment. `conda self install` delegates to this native command and uses
+the same validation.
 
 ## Permanent packages
 

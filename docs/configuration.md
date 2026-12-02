@@ -35,7 +35,7 @@ complete package URLs.
 
 | File | Created by | Purpose |
 |------|-----------|---------|
-| `base-protection-state.explicit.txt` | `conda doctor -n base base-protection --fix` | Pre-protection state when export succeeds |
+| `base-protection-state.explicit.txt` | `conda doctor -n base base-protection --fix` | Required pre-protection recovery snapshot |
 | `initial-state.explicit.txt` | Installer (e.g. Miniforge) | Original installer state |
 
 These files are used by `conda self reset --snapshot <type>` to
@@ -49,7 +49,7 @@ names to retain. It does not update packages or install missing packages.
 
 | Constant | Value | Description |
 |----------|-------|-------------|
-| `DEFAULT_ENV_NAME` | `"default"` | Name of the environment created when cloning base |
+| `DEFAULT_ENV_NAME` | `"default"` | Name of the environment created for user packages |
 | `RESET_FILE_BASE_PROTECTION` | `"base-protection-state.explicit.txt"` | Snapshot filename for base protection |
 | `RESET_FILE_INSTALLER` | `"initial-state.explicit.txt"` | Snapshot filename from installer |
 | `SELF_PERMANENT_PACKAGES_SETTING` | `"self_permanent_packages"` | Name of the condarc setting |

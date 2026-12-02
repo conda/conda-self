@@ -21,11 +21,8 @@ report a frozen-environment error. See
 [conda/conda#17013](https://github.com/conda/conda/pull/17013).
 
 During the deprecation period, existing `conda self install` calls still
-target the running conda installation. The wrapper leaves the freeze check
-to `conda plugins install` when available. On older versions it passes the
-freeze override to `conda install` when supported, then checks for a `conda`
-entry point after installation and removes requested packages that fail the
-check. Their dependencies may remain installed.
+target the running conda installation. The wrapper delegates installation,
+plugin validation, and freeze checks to `conda plugins install`.
 
 ```
 conda self install <specs>... [--force-reinstall] [--dry-run] [--yes] [--json] [--quiet]
@@ -42,8 +39,8 @@ conda self install <specs>... [--force-reinstall] [--dry-run] [--yes] [--json] [
 : Show what would be installed without making changes.
 
 `--yes`
-: Skip the package transaction prompt. If base is frozen, a native plugin
-  install with `--yes` exits with a freeze error.
+: Skip the package transaction prompt. This does not grant permission to
+  modify a frozen base. Native conda still applies its freeze checks.
 
 `--json`
 : Output in JSON format.
@@ -242,14 +239,24 @@ conda doctor -n base base-protection [--fix] [--dry-run]
 
 `--fix`
 : Enable base protection. This:
-  1. Attempts to save a snapshot to
-     `conda-meta/base-protection-state.explicit.txt`
-  2. Clones the current base environment to `default`
-  3. Removes conda packages not retained by base protection
-  4. Marks base as frozen with the `conda-meta/frozen` environment marker file
+  1. Uses the configured solver to plan a fresh `default` from selected user requests
+  2. Shows both final package sets and version, build, and channel changes before confirmation
+  3. Saves the recovery snapshot to `conda-meta/base-protection-state.explicit.txt`
+  4. Installs the approved packages in `default`, preserves user files, and checks the result
+  5. Resets base to conda, plugins, permanent and installer packages, and their dependencies
+  6. Marks base as frozen and sets the default activation environment
 
-Snapshot export can be skipped when base cannot be represented in conda's
-explicit format.
+Versions and builds in `default` can differ from those in base. The plan is also
+displayed with `--quiet`. `--dry-run` displays the plan without creating
+environments or writing snapshots. A usable recovery snapshot is required.
+The approved package choices are installed without another solve. An existing
+`default` is preserved until you confirm its replacement.
+
+User requests come from conda's history. Missing history is filled from installed
+top-level user packages. Applications that depend on conda or a plugin remain
+in the request list. If the proposed result omits a selected user package or
+includes conda or a known conda plugin, migration stops before changes.
+The prepared environment is checked again for conda plugins before base is reset.
 
 Without `--fix`, reports whether base is currently protected.
 
@@ -264,9 +271,7 @@ conda doctor -n base base-protection --fix
 conda doctor --list
 ```
 
-:::{warning}
-If your base environment contains external packages, such as packages installed
-with pip, `--fix` will warn you before proceeding. These packages are preserved
-in the cloned `default` environment but may no longer work in the reset base
-environment.
-:::
+External Python packages, external editable installations, and untracked Python code in
+package directories are not supported. Migration stops before changes if it
+finds these or cannot read the package metadata. Other user files are preserved.
+See {doc}`../tutorials/protecting-base` for details and recovery after a failed reset.

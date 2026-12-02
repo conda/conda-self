@@ -41,9 +41,7 @@ def conda_health_checks() -> Iterable[CondaHealthCheck]:
         action=base_protection.check,
         fixer=base_protection.fix,
         summary="Check whether the base environment is marked as frozen",
-        fix=(
-            "Clone the base environment to 'default', reset it, and mark it as frozen"
-        ),
+        fix=("Move user packages to 'default', reset base, and mark it as frozen"),
     )
 
 
