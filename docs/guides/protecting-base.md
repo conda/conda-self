@@ -69,10 +69,12 @@ those currently in base. The plan also shows packages removed from both
 environments, whether an existing destination will be replaced, and the new
 default activation target. It is shown even with `--quiet`.
 
-An application that depends on conda or a conda plugin stays in the user request
-list. Migration stops if the solver's proposal omits a selected user package or
-includes conda or a known conda plugin. Resolve the application's requirements
-before retrying.
+An application you installed that depends on conda or a conda plugin stays in
+the user request list. Packages that an installer snapshot or
+`plugins.self_permanent_packages` keeps in base stay there when they need conda,
+conda-self, or a conda plugin. Migration stops if the solver's proposal omits a
+selected user package or includes conda or a known conda plugin. Resolve the
+application's requirements before retrying.
 
 ## Enable protection
 

@@ -34,9 +34,11 @@ def plan_migration(
 
     Management packages and their dependencies remain in base. Their exclusive
     dependencies are not destination requests unless requested independently.
-    Missing history is filled from top-level user packages, including applications
-    that depend on management packages. The caller must solve and check these
-    requests before modifying either environment. No records are modified here.
+    Base roots that require conda, conda-self, or a conda plugin stay in base
+    and are not requested for default. Missing history is filled from top-level
+    user packages, including applications that depend on management packages.
+    The caller must solve and check these requests before modifying either
+    environment. No records are modified here.
     """
     records = tuple(records)
     virtual_records = tuple(virtual_records)
@@ -90,6 +92,11 @@ def plan_migration(
         for name in management | names.intersection(base_roots)
         for dependency in dependencies[name]
     )
+    management_roots = {
+        name
+        for name in names.intersection(base_roots)
+        if dependencies[name].intersection(management)
+    }
     user_names = names - management_dependencies
     original_names = names.intersection(requested_specs) - management
 
@@ -101,7 +108,7 @@ def plan_migration(
     for name in sorted(inferred):
         if name in inferred:
             inferred.difference_update(dependencies[name] - {name})
-    roots = original_names | inferred
+    roots = (original_names | inferred) - management_roots
 
     # An old request may no longer match the installed version. Preserve its
     # independent-root status without reintroducing the obsolete constraint.

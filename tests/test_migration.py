@@ -221,6 +221,24 @@ def test_configured_and_installer_roots_keep_their_dependencies_in_base():
     assert result.requested_specs == (MatchSpec("configured"), MatchSpec("installer"))
 
 
+def test_installer_root_that_requires_management_stays_in_base():
+    result = plan_migration(
+        [
+            record("conda"),
+            record("plugin", "conda"),
+            record("installer-root", "plugin", "library"),
+            record("library"),
+            record("application"),
+        ],
+        plugin_names={"plugin"},
+        requested_specs={"installer-root": MatchSpec("installer-root")},
+        base_roots={"installer-root"},
+    )
+
+    assert result.base_names >= {"installer-root", "plugin", "library"}
+    assert result.requested_specs == (MatchSpec("application"),)
+
+
 def test_exclusive_dependency_cycle_does_not_become_a_user_request():
     result = plan_migration(
         [
