@@ -109,8 +109,7 @@ description = "Record demo GIFs"
 dependencies = { conda-build = "*", anaconda-client = "*" }
 
 [tool.pixi.feature.build.tasks]
-index-conda = { cmd = "python -m conda_index .pixi/conda-source/$PIXI_ENVIRONMENT_NAME", depends-on = ["convert-conda"] }
-build = { cmd = "conda build recipe --channel ./.pixi/conda-source/$PIXI_ENVIRONMENT_NAME", depends-on = ["index-conda"] }
+build = { cmd = "conda build recipe --override-channels --channel conda-forge --channel conda-canary/label/dev", env = { CONDA_CHANNEL_PRIORITY = "flexible" } }
 
 [tool.pixi.feature.docs]
 channels = [

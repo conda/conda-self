@@ -45,9 +45,12 @@ The Pixi tasks build a pinned conda source revision, convert it to a conda
 package, and install it with package records intact. It contains the native
 plugin package APIs planned for conda 26.11.0 and works on Python 3.11 through
 3.15 without interpreter-specific canary packages. Use the tasks rather than
-calling an environment's Python directly before setup. The package build indexes
-that same conda package in a local channel so the recipe tests run against the
-required conda APIs before the final release.
+calling an environment's Python directly before setup.
+
+The package build uses `conda-forge` and `conda-canary/label/dev` to resolve the
+recipe's conda requirement. Flexible channel priority lets it select a compatible
+conda canary while preferring conda-forge for the other dependencies. It does not
+need a local conda source build.
 
 ### Included Tasks
 
