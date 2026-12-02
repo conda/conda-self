@@ -23,12 +23,14 @@ conda doctor -n base base-protection
 If base is already protected, the fix skips it. It does not change `default`
 environments created by earlier migrations.
 
-Migration supports conda-managed packages. It stops before changing environments
-if it finds Python packages installed outside conda, external editable
-installations, or untracked Python code in package directories. External import
-redirects such as `.pth` and `.egg-link` files are also unsupported. Move these
-installations to a separate environment or replace them with conda packages
-before retrying. Unreadable package metadata must also be repaired first.
+Automatic migration supports packages managed by conda. It stops before changing
+your environments if it finds Python packages or code installed outside conda,
+such as with pip or for local development. Missing or unreadable package
+information also stops migration.
+
+You can leave base unchanged and use a separate environment for your work.
+Follow {doc}`../quickstart` to create one, then install the packages you need and
+check that your work runs there.
 
 :::{warning}
 Protection uses an environment named `default`. If that environment already
