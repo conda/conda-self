@@ -2,6 +2,11 @@
 
 Commands to manage your `base` environment safely.
 
+Requires Python 3.11 or later and conda 26.11.0 or later, or a supported
+development build. See [CONTRIBUTING.md](./CONTRIBUTING.md#with-conda-only)
+for the pinned canary. The Pixi setup builds conda from source to also support
+Python 3.15, which has no canary package yet.
+
 ## `conda self`
 
 Manage conda and its plugins in the base environment.

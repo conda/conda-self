@@ -24,7 +24,8 @@ requirements:
     - hatch-vcs >=0.2.0
   run:
     - python >=3.11
-    - conda >=26.1.1
+    # Native plugin installation into frozen base was added in conda/conda#17013.
+    - conda >26.10.0.64
 
 test:
   requires:
