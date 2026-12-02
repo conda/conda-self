@@ -37,7 +37,7 @@
 ### Deprecations
 
 * Mark `conda self install` as pending deprecation in conda-self 0.4.0. Use
-  `conda plugins install -n base PACKAGE` with conda 26.11.0 or later. The old
+  `conda plugins install -n base PACKAGE`. The old
   command delegates plugin validation and frozen-environment permission to
   native conda. Warnings can begin in a March or September conda-self release
   after at least four months and two regular conda releases. The following
@@ -57,8 +57,9 @@
 ### Other
 
 * Require Python 3.11 or later and add support for Python 3.15. (#220 via #225)
-* Require conda 26.11.0 or later for native plugin installation into frozen base.
-  Development builds currently use `conda >26.10.0.64`. (#229)
+* Require `conda >26.10.0.64` for native plugin installation into frozen base.
+  Compatible development builds are available from `conda-canary/label/dev`
+  before these APIs reach stable conda packages. (#229)
 
 ### Contributors
 

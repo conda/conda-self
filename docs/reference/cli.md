@@ -6,7 +6,8 @@ work with protected or unprotected base. Base protection itself is a
 `conda doctor` health check.
 
 Conda-self requires Python 3.11 or later and the native plugin APIs in conda
-26.11.0 or later.
+26.11.0 or later, or a supported
+[development build](https://github.com/conda/conda-self/blob/main/CONTRIBUTING.md#with-conda-only).
 
 ---
 
@@ -57,7 +58,7 @@ conda self install <specs>... [--force-reinstall] [--dry-run] [--yes] [--json] [
 
 ### Deprecation schedule
 
-The notice period starts when conda-self 0.4.0 ships, after conda 26.11.0.
+The notice period starts when conda-self 0.4.0 ships.
 During this period Python hides the `PendingDeprecationWarning` by default.
 Once at least four months and two regular conda releases have passed, a March
 or September conda-self release can begin warning on each use. The following
