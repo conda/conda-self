@@ -282,7 +282,9 @@ def fix(prefix: str, args: Namespace, confirm: ConfirmCallback) -> int:
     from conda.cli.condarc import ConfigurationFile
     from conda.exceptions import CondaOSError, CondaValueError, DryRunExit
     from conda.gateways.disk.delete import rm_rf
+    from conda.gateways.disk.read import yield_lines
     from conda.history import History
+    from conda.misc import _match_specs_from_explicit
     from conda.models.environment import Environment
 
     from ..constants import (
@@ -291,7 +293,7 @@ def fix(prefix: str, args: Namespace, confirm: ConfirmCallback) -> int:
         RESET_FILE_INSTALLER,
         SELF_PERMANENT_PACKAGES_SETTING,
     )
-    from ..migration import plan_migration
+    from ..migration import plan_migration, user_requested_specs
     from ..migration_inventory import inspect_migration_inventory
     from ..reset import names_from_explicit, reset, verify_installed_records
 
@@ -311,18 +313,21 @@ def fix(prefix: str, args: Namespace, confirm: ConfirmCallback) -> int:
             .iter_records()
         }
         plugin_names = inspect_migration_inventory(base_prefix, records.values())
-        requested = History(prefix).get_requested_specs_map()
         base_roots: set[str] = set(
             getattr(context.plugins, SELF_PERMANENT_PACKAGES_SETTING, ())
         )
         installer_snapshot = base_prefix / "conda-meta" / RESET_FILE_INSTALLER
-        if installer_snapshot.exists():
-            base_roots.update(names_from_explicit(installer_snapshot))
+        installer_specs = (
+            tuple(_match_specs_from_explicit(yield_lines(installer_snapshot)))
+            if installer_snapshot.exists()
+            else ()
+        )
         plan = plan_migration(
             records.values(),
             plugin_names=plugin_names,
-            requested_specs=requested,
+            requested_specs=user_requested_specs(History(prefix), installer_specs),
             base_roots=base_roots,
+            installer_names={spec.name for spec in installer_specs},
             virtual_records=context.plugin_manager.get_virtual_package_records(),
         )
         destination = _default_destination()

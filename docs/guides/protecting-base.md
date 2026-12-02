@@ -63,6 +63,12 @@ top-level user packages. Dependencies shared with conda are included when your
 user packages need them. Dependencies used only by conda or its plugins are not
 requested independently.
 
+Packages supplied by the installer stay in base. When the installer snapshot
+and original installer history are available, those initial requests are left
+out of `default`. Later explicit requests are preserved. For example, a later
+`conda install six=1.16.0` still selects that version for `default`, even if the
+installer supplied `six`.
+
 The preview shows the final package sets for base and `default`, including
 version, build, and channel changes. Versions in `default` can differ from
 those currently in base. The plan also shows packages removed from both

@@ -13,13 +13,15 @@ from conda.base.context import context
 from conda.core.prefix_data import PrefixData
 from conda.exceptions import CondaSystemExit, DryRunExit
 from conda.history import History
+from conda.models.match_spec import MatchSpec
 from conda.models.records import PrefixRecord
 
 from conda_self.health_checks import base_protection
 
 
 @pytest.fixture
-def migration_env(tmp_path, monkeypatch, tmp_pkgs_dir):
+def migration_env(tmp_path, monkeypatch, tmp_pkgs_dir, request):
+    installer = getattr(request, "param", False)
     base = tmp_path / "base"
     meta = base / "conda-meta"
     meta.mkdir(parents=True)
@@ -35,7 +37,10 @@ def migration_env(tmp_path, monkeypatch, tmp_pkgs_dir):
         ("user-package", ("shared >=1",), False),
         ("conda-dependent-tool", ("conda",), False),
     )
+    if installer:
+        packages += (("installer-shortcut", ("third-party-plugin",), False),)
     repodata = {}
+    installer_records = []
     for name, depends, plugin in packages:
         index = dict(
             name=name,
@@ -78,6 +83,8 @@ def migration_env(tmp_path, monkeypatch, tmp_pkgs_dir):
         )
         (meta / f"{name}-1.2-build_0.json").write_text(json.dumps(record.dump()))
         repodata[archive.name] = index
+        if installer and name not in {"user-package", "conda-dependent-tool"}:
+            installer_records.append(record)
     # A newer release no longer needs conda. Migration must solve for it, not drop it.
     index = dict(
         name="conda-dependent-tool",
@@ -116,10 +123,28 @@ def migration_env(tmp_path, monkeypatch, tmp_pkgs_dir):
         type(context), "channels", property(lambda self: (channel.parent.as_uri(),))
     )
     monkeypatch.setitem(vars(context), "notify_outdated_conda", False)
+    initial_history = ""
+    user_specs = ["user-package", "conda-dependent-tool"]
+    if installer:
+        (meta / "initial-state.explicit.txt").write_text(
+            "@EXPLICIT\n" + "".join(f"{record.url}\n" for record in installer_records)
+        )
+        installer_specs = [
+            f"{record.name}={record.version}={record.build}"
+            for record in installer_records
+        ]
+        initial_history = (
+            "==> 2026-11-25 10:00:00 <==\n"
+            "# cmd: constructor\n"
+            + "".join(f"+{record.dist_str()}\n" for record in installer_records)
+            + f"# update specs: {installer_specs!r}\n"
+        )
+        user_specs.append("shared=1.2")
     (meta / "history").write_text(
-        "==> 2026-11-26 10:00:00 <==\n"
-        "# cmd: conda install user-package conda-dependent-tool\n"
-        "# update specs: ['user-package', 'conda-dependent-tool']\n"
+        initial_history
+        + "==> 2026-11-26 10:00:00 <==\n"
+        + f"# cmd: conda install {' '.join(user_specs)}\n"
+        + f"# update specs: {user_specs!r}\n"
     )
     (base / "notes.txt").write_text("keep this untracked file\n")
     destination = base / "envs" / "default"
@@ -183,7 +208,12 @@ def test_dry_run_prints_plan_without_changes(migration_env, monkeypatch, capsys)
 
 
 @pytest.mark.parametrize("solver", ["classic", "libmamba"])
-@pytest.mark.parametrize("interoperability", [False, True])
+@pytest.mark.parametrize(
+    "migration_env, interoperability",
+    [(False, False), (False, True), (True, False)],
+    indirect=["migration_env"],
+    ids=["ordinary", "interoperability", "installer"],
+)
 def test_migration_uses_approved_native_transaction(
     migration_env, monkeypatch, interoperability, solver
 ):
@@ -200,6 +230,8 @@ def test_migration_uses_approved_native_transaction(
         "plugin-helper",
         "shared",
     }
+    if "installer-shortcut" in source:
+        expected_base.add("installer-shortcut")
     for mode in (False, True):
         assert {
             record.name
@@ -223,10 +255,15 @@ def test_migration_uses_approved_native_transaction(
     assert not (destination / "share" / "third-party-plugin.txt").exists()
     assert (destination / "share" / "user-package.txt").is_file()
     assert (destination / "notes.txt").read_text() == "keep this untracked file\n"
-    assert set(History(str(destination)).get_requested_specs_map()) == {
-        "user-package",
-        "conda-dependent-tool",
+    expected_requests = {
+        "user-package": MatchSpec("user-package"),
+        "conda-dependent-tool": MatchSpec("conda-dependent-tool"),
     }
+    if "installer-shortcut" in source:
+        expected_requests["shared"] = MatchSpec("shared=1.2")
+        assert (base / "share" / "installer-shortcut.txt").is_file()
+        assert not (destination / "share" / "installer-shortcut.txt").exists()
+    assert History(str(destination)).get_requested_specs_map() == expected_requests
     assert (base / PREFIX_FROZEN_FILE).exists()
     assert str(destination) in condarc.read_text()
     assert context.prefix_data_interoperability is interoperability

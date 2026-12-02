@@ -164,7 +164,8 @@ def test_missing_history_keeps_top_level_application_above_dependency_cycle():
 
 
 @pytest.mark.parametrize("requested", [{}, {"consumer-ui": MatchSpec("consumer-ui")}])
-def test_management_reverse_dependents_remain_user_requests(requested):
+@pytest.mark.parametrize("installer_names", [(), ("consumer",)])
+def test_management_reverse_dependents_remain_user_requests(requested, installer_names):
     result = plan_migration(
         [
             record("conda", "runtime"),
@@ -177,6 +178,7 @@ def test_management_reverse_dependents_remain_user_requests(requested):
         plugin_names={"plugin"},
         requested_specs=requested,
         base_roots={"consumer"},
+        installer_names=installer_names,
     )
 
     assert result.base_names == {"conda", "runtime", "plugin", "consumer"}
@@ -197,28 +199,35 @@ def test_management_requests_are_not_selected_for_default():
     assert result.requested_specs == ()
 
 
-def test_configured_and_installer_roots_keep_their_dependencies_in_base():
+@pytest.mark.parametrize("requested_name", [None, "installer", "installer-lib"])
+def test_configured_and_installer_roots_keep_their_dependencies_in_base(requested_name):
+    requested = (
+        {requested_name: MatchSpec(f"{requested_name}=1.0")} if requested_name else {}
+    )
     result = plan_migration(
         [
             record("conda"),
+            record("plugin", "conda"),
             record("configured", "configured-lib"),
             record("configured-lib"),
-            record("installer", "installer-lib"),
+            record("installer", "installer-lib", "plugin"),
             record("installer-lib"),
         ],
-        base_roots={"configured", "installer", "not-installed"},
-        plugin_names=(),
-        requested_specs={},
+        base_roots={"configured"},
+        installer_names={"installer", "not-installed"},
+        plugin_names={"plugin"},
+        requested_specs=requested,
     )
 
     assert result.base_names == {
         "conda",
+        "plugin",
         "configured",
         "configured-lib",
         "installer",
         "installer-lib",
     }
-    assert result.requested_specs == (MatchSpec("configured"), MatchSpec("installer"))
+    assert result.requested_specs == (MatchSpec("configured"), *requested.values())
 
 
 def test_exclusive_dependency_cycle_does_not_become_a_user_request():
