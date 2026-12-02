@@ -2,6 +2,7 @@
 # Source only in a disposable recording shell. Failure terminates that shell.
 
 DEMO_SOURCE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)" || exit 1
+DEMO_CONDA_SOURCE="$DEMO_SOURCE/.pixi/conda-source/${PIXI_ENVIRONMENT_NAME:-default}/noarch"
 DEMO_ROOT="$(mktemp -d "${TMPDIR:-/tmp}/conda-self-demo.XXXXXX")" || exit 1
 DEMO_ROOT="$(cd "$DEMO_ROOT" && pwd -P)" || exit 1
 readonly DEMO_ROOT
@@ -9,6 +10,7 @@ trap 'rm -rf -- "$DEMO_ROOT"' EXIT
 
 _setup_demo() {
     local variable hook
+    local conda_packages=("$DEMO_CONDA_SOURCE"/conda-*-pypi_0.conda)
     for variable in ${!CONDA_@} ${!_CONDA_@} ${!PIXI_@}; do
         unset "$variable"
     done
@@ -29,10 +31,22 @@ _setup_demo() {
     DEMO_STAGE=installer
     bash "$DEMO_ROOT/miniforge.sh" -b -p "$MINIFORGE_DIR" \
         > "$DEMO_ROOT/setup.log" 2>&1 || return 1
+    DEMO_STAGE="native conda package (run the Pixi demos task first)"
+    [[ ${#conda_packages[@]} == 1 && -f "${conda_packages[0]}" ]] || return 1
+    DEMO_STAGE="native conda"
+    "$MINIFORGE_DIR/bin/python" -m conda install --yes --no-deps \
+        "${conda_packages[0]}" >> "$DEMO_ROOT/setup.log" 2>&1 || return 1
+    DEMO_STAGE="native conda entry points"
+    "$MINIFORGE_DIR/bin/python" -m conda init --no-user bash \
+        >> "$DEMO_ROOT/setup.log" 2>&1 || return 1
     DEMO_STAGE=plugin
     "$MINIFORGE_DIR/bin/python" -m pip --isolated install --no-input \
         --index-url https://pypi.org/simple -e "$DEMO_SOURCE" \
         >> "$DEMO_ROOT/setup.log" 2>&1 || return 1
+    DEMO_STAGE="native conda verification"
+    "$MINIFORGE_DIR/bin/python" -c \
+        'import sys; from pathlib import Path; import conda; from conda.plugins.subcommands.plugins import install; expected = Path(sys.argv[1]).name.removeprefix("conda-").removesuffix("-pypi_0.conda"); assert conda.__version__ == expected' \
+        "${conda_packages[0]}" >> "$DEMO_ROOT/setup.log" 2>&1 || return 1
 
     DEMO_STAGE=activation
     hook="$("$MINIFORGE_DIR/bin/conda" shell.bash hook)" || return 1

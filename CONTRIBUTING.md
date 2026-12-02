@@ -69,7 +69,9 @@ pixi run demos
 ```
 
 Each tape sources `demos/_setup.sh`, which creates and cleans up an isolated
-temporary Miniforge installation. Do not source it in a working shell. Keep
+temporary Miniforge installation. The Pixi task first builds and converts the
+pinned conda source package, which setup installs before the current checkout.
+Do not source the setup script in a working shell. Keep
 setup hidden in recordings, but keep the demonstrated commands and their
 prerequisites on the corresponding page.
 

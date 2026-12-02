@@ -28,8 +28,7 @@ subcommands:
                         later.
     remove              Remove conda plugins from the base environment.
     reset               Reset the base environment.
-    update              Update conda, one conda plugin, or all packages in the
-                        base environment.
+    update              Update conda and all installed conda plugins by default.
 ```
 
 ### Installing plugins

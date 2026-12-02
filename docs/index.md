@@ -25,8 +25,8 @@ $ conda doctor -n base base-protection --fix
 # Install a plugin in the protected base environment
 $ conda plugins install -n base conda-index
 
-# Update all installed packages
-$ conda self update --all
+# Update conda and all installed conda plugins
+$ conda self update
 
 # Remove a plugin
 $ conda self remove conda-index

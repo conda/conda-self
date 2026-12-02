@@ -44,5 +44,5 @@ def test_demo_setup_stops_on_bootstrap_failure(tmp_path: Path, failure: str) -> 
     )
     assert result.returncode == 1
     assert "recording continued" not in result.stdout
-    assert "Demo setup failed" in result.stderr
+    assert f"Demo setup failed during {failure}." in result.stderr
     assert not list(tmp_path.iterdir())

@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     import argparse
 
-HELP = "Update conda, one conda plugin, or all packages in the base environment."
+HELP = "Update conda and all installed conda plugins by default."
 
 
 def configure_parser(parser: argparse.ArgumentParser) -> None:
@@ -38,7 +38,12 @@ def configure_parser(parser: argparse.ArgumentParser) -> None:
     update_group.add_argument(
         "--all",
         action="store_true",
-        help="Update all installed packages in the base environment.",
+        help="Update conda and all installed conda plugins (default).",
+    )
+    update_group.add_argument(
+        "--conda-only",
+        action="store_true",
+        help="Update conda and its dependencies without targeting all conda plugins.",
     )
     parser.set_defaults(func=execute)
 
@@ -66,15 +71,13 @@ def execute(args: argparse.Namespace) -> int:
             [plugin_spec], context.root_prefix, command="update"
         )
         package_names = [plugin_name]
-    elif args.all:
+    elif args.conda_only:
+        package_names = ["conda"]
+    else:
         package_names = [
             "conda",
-            *sorted(
-                get_installed_plugin_package_names(context.root_prefix) - {"conda-self"}
-            ),
+            *sorted(get_installed_plugin_package_names(context.root_prefix)),
         ]
-    else:
-        package_names = ["conda"]
 
     prefix_data = PrefixData(context.root_prefix)
 
@@ -89,16 +92,12 @@ def execute(args: argparse.Namespace) -> int:
 
     quiet = context.quiet or bool(args.quiet)
     if not context.json and not quiet:
-        if args.all:
-            print("Updating all installed packages...")
-        else:
-            print(f"Updating {', '.join(info_parts)}...")
+        print(f"Updating {', '.join(info_parts)}...")
 
     return install_specs_in_protected_env(
         specs=specs,
         force_reinstall=args.force_reinstall,
-        update_dependencies=not args.all,
-        update_all=args.all,
+        update_dependencies=True,
         dry_run=context.dry_run,
         json=context.json,
         yes=context.always_yes,
