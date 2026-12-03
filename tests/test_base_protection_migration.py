@@ -127,7 +127,8 @@ def migration_env(tmp_path, monkeypatch, tmp_pkgs_dir, request):
     user_specs = ["user-package", "conda-dependent-tool"]
     if installer:
         (meta / "initial-state.explicit.txt").write_text(
-            "@EXPLICIT\n" + "".join(f"{record.url}\n" for record in installer_records)
+            "@EXPLICIT\n"
+            + "".join(f"{record.url}#{'0' * 32}\n" for record in installer_records)
         )
         installer_specs = [
             f"{record.name}={record.version}={record.build}"
@@ -136,7 +137,11 @@ def migration_env(tmp_path, monkeypatch, tmp_pkgs_dir, request):
         initial_history = (
             "==> 2026-11-25 10:00:00 <==\n"
             "# cmd: constructor\n"
-            + "".join(f"+{record.dist_str()}\n" for record in installer_records)
+            + "".join(
+                f"+{record.channel.canonical_name}::"
+                f"{record.name}-{record.version}-{record.build}\n"
+                for record in installer_records
+            )
             + f"# update specs: {installer_specs!r}\n"
         )
         user_specs.append("shared=1.2")

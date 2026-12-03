@@ -42,7 +42,11 @@ def installer_history(tmp_path):
     Path(history.path).write_text(
         "==> 2026-12-01 10:00:00 <==\n"
         "# cmd: constructor construct.yaml\n"
-        + "".join(f"+{record.dist_str()}\n" for record in records[:4])
+        + "".join(
+            f"+{record.channel.canonical_name}::"
+            f"{record.name}-{record.version}-{record.build}\n"
+            for record in records[:4]
+        )
     )
     history.write_specs(update_specs=["conda", "installer-shortcut", "six >=1.15"])
     return history, tuple(MatchSpec(record.url) for record in records[:4])
@@ -130,7 +134,11 @@ def test_unconfirmed_installer_history_keeps_native_requests(installer_history, 
     history, snapshot = installer_history
     path = Path(history.path)
     contents = path.read_text()
-    six = f"+{PrefixData(history.prefix).get('six').dist_str()}\n"
+    six_record = PrefixData(history.prefix).get("six")
+    six = (
+        f"+{six_record.channel.canonical_name}::"
+        f"{six_record.name}-{six_record.version}-{six_record.build}\n"
+    )
     assert six in contents
     if case == "no-snapshot":
         snapshot = ()
