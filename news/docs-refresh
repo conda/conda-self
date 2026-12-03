@@ -1,7 +1,0 @@
-### Docs
-
-* Separate first-use tutorials, protection and recovery guides, explanation,
-  and command reference, while preserving existing documentation URLs.
-* Update the documentation and recordings for native plugin installation,
-  updates to conda and its plugins, and the migration preview before base
-  protection.

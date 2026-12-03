@@ -1,5 +1,82 @@
 [//]: # (current developments)
 
+## 0.4.0 (2026-12-03)
+
+### Enhancements
+
+* Ask for explicit permission before `conda self update` moves base packages
+  between channels, for example from `main` to `conda-forge`. Interactive runs
+  ask first and default to No. Non-interactive runs, including `--yes` and
+  `--json`, need `--allow-channel-changes` to proceed. (#208 via #212)
+* `conda self update` now targets conda and all installed conda plugins by
+  default, so their dependencies can update. `--all` now runs the same targeted
+  update instead of updating every installed package in base. The update
+  includes `conda-self` when it is installed as a conda package. The new
+  `--conda-only` option keeps the previous default: conda and its dependencies.
+  `--plugin` still targets one plugin. The three update options are mutually
+  exclusive. (#215 via #216)
+
+### Bug fixes
+
+* Solve the destination environment from scratch before protecting base.
+  Show version, build, and channel changes before asking for confirmation,
+  then install the approved packages and verify the destination before resetting
+  base. Keep conda and its plugins in base without dropping user applications
+  from the migration (#233 via #227, #230).
+* Save an exact recovery snapshot before migration and preserve user files.
+  Reject external Python packages, external editable installs, and untracked
+  Python code in package directories before changing environments.
+  (#233 via #227, #231)
+* Use the installer snapshot to keep installer-only packages out of
+  base-protection migration requests, while preserving later explicit user
+  requests and constraints recorded in conda's history. This prevents the
+  Miniforge console shortcut from pulling a conda plugin into `default`.
+  (#239 via #241)
+* Prevent `conda self update` from downgrading conda or a plugin selected for
+  update. (#205 via #206)
+* Validate requested plugins before changing base and preserve JSON and quiet
+  output when installing them. (#222, #229)
+* Return conda's failure exit code when removing a plugin. (#229)
+* Resolve `conda self update --plugin` arguments as installed conda package names
+  and reject version, channel, build, and wildcard specifications. (#216)
+
+### Deprecations
+
+* Mark `conda self install` as pending deprecation in conda-self 0.4.0. Use
+  `conda plugins install -n base PACKAGE`. The old command delegates plugin
+  validation and frozen-environment permission to native conda. Warnings can
+  begin in a March or September conda-self release after at least four months
+  and two regular conda releases. Removal can begin in the next such window,
+  announced in the preceding conda-self release. (#222)
+
+### Docs
+
+* Isolate documentation demo installations and stop recordings when setup fails. (#192)
+* Document the recording workflow and build documentation for demo-only changes. (#192)
+* Separate the documentation into first-use tutorials, protection and recovery
+  guides, explanation, and command reference, and keep existing documentation
+  URLs. (#193)
+* Update the documentation and recordings for native plugin installation,
+  updates to conda and its plugins, and the migration preview before base
+  protection. (#193)
+
+### Other
+
+* Require Python 3.11 or later and add support for Python 3.15. (#220 via #225)
+* Require `conda >26.10.0.64` for native plugin installation into frozen base.
+  Compatible development builds are available from `conda-canary/label/dev`
+  before these APIs reach stable conda packages. (#229)
+
+### Contributors
+
+* @conda-bot
+* @danyeaw
+* @dependabot[bot]
+* @ForgottenProgramme
+* @jezdez
+* @pre-commit-ci[bot]
+
+
 ## 0.3.0 (2026-09-22)
 
 ### Enhancements

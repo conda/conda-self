@@ -48,7 +48,8 @@ See {doc}`guides/protecting-base` for the procedure and
 
 ## Package operations and conda's checks
 
-Conda-self requires the native plugin APIs introduced in conda 26.11.0.
+Conda-self requires conda's native plugin APIs. See the {doc}`reference/cli`
+for supported versions.
 `conda self install` delegates to `conda plugins install` and is pending
 deprecation. Native conda handles plugin validation and frozen-environment
 permission for installation. Accepting the usual package prompt with `--yes`
