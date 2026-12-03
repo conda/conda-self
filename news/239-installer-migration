@@ -1,0 +1,11 @@
+### Enhancements
+
+### Bug fixes
+
+* Use the installer snapshot to keep installer-only packages out of base-protection migration requests, while preserving later explicit user requests and constraints recorded in conda's history. This prevents the Miniforge console shortcut from pulling a conda plugin into `default`. (#239 via #241)
+
+### Deprecations
+
+### Docs
+
+### Other

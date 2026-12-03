@@ -12,6 +12,14 @@ the requests. When history is missing, conda-self infers top-level user packages
 from the installed dependencies. Applications that depend on conda or a plugin
 remain requested, so they cannot silently disappear from the plan.
 
+When `conda-meta/initial-state.explicit.txt` matches the original installer
+history entry, the installer's requests are excluded. Later explicit requests
+recorded in conda's history are preserved, including version constraints on
+installer-provided packages.
+Installer packages and their current dependencies are not inferred as user
+requests. If the original installer history cannot be identified, existing
+recorded requests are kept.
+
 The preview shows both final package sets and version, build, and channel
 changes. Default's versions can differ from base. After confirmation,
 conda-self saves an exact recovery snapshot of base, installs the approved
