@@ -30,7 +30,7 @@
   email: jannis@leidel.info
   alternate_emails:
   - 1610+jezdez@users.noreply.github.com
-  num_commits: 41
+  num_commits: 47
   first_commit: 2025-08-18 12:06:59
   github: jezdez
 - name: Mahe Iram Khan
@@ -42,7 +42,7 @@
   github: ForgottenProgramme
 - name: conda-bot
   email: 18747875+conda-bot@users.noreply.github.com
-  num_commits: 16
+  num_commits: 17
   first_commit: 2026-06-15 18:43:43
   github: conda-bot
 - name: Dan Yeaw

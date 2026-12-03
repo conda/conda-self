@@ -1,6 +1,6 @@
 [//]: # (current developments)
 
-## 0.4.0 (2026-12-02)
+## 0.4.0 (2026-12-03)
 
 ### Enhancements
 
@@ -27,6 +27,11 @@
 * Require an exact recovery snapshot before migration and preserve user files.
   Reject external Python packages, external editable installs, and untracked
   Python code in package directories before changing environments.
+* Use the installer snapshot to keep installer-only packages out of
+  base-protection migration requests, while preserving later explicit user
+  requests and constraints recorded in conda's history. This prevents the
+  Miniforge console shortcut from pulling a conda plugin into `default`.
+  (#239 via #241)
 * Prevent `conda self update` from downgrading conda or a plugin selected for update. (#205)
 * Validate requested plugins before changing base and preserve JSON and quiet
   output when installing them. (#222, #229)

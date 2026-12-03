@@ -47,6 +47,12 @@ conda/infrastructure:
       pre_commit: true
       docs: false
 
+  # [optional] release preparation
+  - src: templates/workflows/prepare-release.yml
+    dst: .github/workflows/prepare-release.yml
+    with:
+      on_demand: true
+
   # [optional] rever release files
   # Select one of the following:
   # conda and conda-build release file or
