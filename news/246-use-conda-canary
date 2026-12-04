@@ -1,0 +1,4 @@
+### Other
+
+* Build development environments and documentation demos with published conda canary packages instead of a pinned conda source revision. (#246)
+* Move conda to being a run constraint in the recipe and add it to the test requirements. (#246)
