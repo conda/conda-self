@@ -1,0 +1,3 @@
+### Other
+
+* Use published conda canary packages for development and documentation demos instead of building conda from a pinned source revision.

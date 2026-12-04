@@ -6,7 +6,6 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 import pytest
-from conda.core.package_cache_data import PackageCacheData
 from conda.core.prefix_data import PrefixData
 from conda.plugins.hookspec import CondaSpecs
 from conda.plugins.manager import CondaPluginManager
@@ -52,9 +51,6 @@ def _session_env(
     channel = os.environ.get("TEST_CONDA_CHANNEL", "conda-forge")
     python_ver = f"{sys.version_info.major}.{sys.version_info.minor}"
     conda_record = PrefixData(sys.prefix, interoperability=False).get("conda")
-    conda_archive = PackageCacheData.get_entry_to_link(
-        conda_record
-    ).package_tarball_full_path
     package_dir = session_tmp_env.get_path(name="conda-self-package")
     session_conda_cli(
         "pypi",
@@ -78,7 +74,7 @@ def _session_env(
             prefix,
             "--yes",
             "--no-deps",
-            conda_archive,
+            conda_record.url,
             self_archive,
         )
         yield prefix

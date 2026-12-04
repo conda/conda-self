@@ -83,25 +83,21 @@ select = [
 ]
 
 [tool.pixi.workspace]
-channels = ["conda-forge"]
+channels = ["conda-forge", "conda-canary/label/dev"]
 platforms = ["linux-64", "osx-arm64", "win-64"]
 
 [tool.pixi.dependencies]
 python = ">=3.11"
-# Bootstrap the pinned conda source below until conda 26.11.0 is released.
-conda = ">=26.10.0"
+# Native plugin installation into frozen base requires conda >26.10.0.64.
+conda = { version = ">26.10.0.64", channel = "conda-canary/label/dev" }
 conda-pypi = ">=0.13.0"
 pip = "*"
 
 [tool.pixi.tasks]
-build-conda = "python -m pip wheel --no-cache-dir --no-deps --wheel-dir .pixi/conda-source/$PIXI_ENVIRONMENT_NAME https://github.com/conda/conda/archive/bdbad6818c317c7559c06da70923e268a4eacd44.tar.gz#sha256=041c2e9c7c58f67d7007dbdcfb948416c9013f0eb2917e271c25f92eaada4f45"
-convert-conda = { cmd = "rm -f .pixi/conda-source/$PIXI_ENVIRONMENT_NAME/noarch/conda-26.11.0.dev66-pypi_0.conda && python -m conda pypi convert --output-folder .pixi/conda-source/$PIXI_ENVIRONMENT_NAME/noarch .pixi/conda-source/$PIXI_ENVIRONMENT_NAME/conda-26.11.0.dev66-py3-none-any.whl", depends-on = ["build-conda"] }
-install-conda = { cmd = "python -m conda install --yes --no-deps .pixi/conda-source/$PIXI_ENVIRONMENT_NAME/noarch/conda-26.11.0.dev66-pypi_0.conda", depends-on = ["convert-conda"], env = { CONDA_SOLVER = "libmamba" } }
-conda = { cmd = "python -m conda", depends-on = ["install-conda"], env = { CONDA_CHANNELS = "conda-forge" } }
+conda = { cmd = "python -m conda", env = { CONDA_CHANNELS = "conda-forge" } }
 
 [tool.pixi.tasks.demos]
 cmd = """bash -c 'if [ -n "$1" ]; then vhs "demos/$1.tape"; else for tape in demos/*.tape; do [[ "$(basename "$tape")" == _* ]] && continue; vhs "$tape"; done; fi' -- {{ name }}"""
-depends-on = ["convert-conda"]
 args = [{ arg = "name", default = "" }]
 description = "Record demo GIFs"
 
@@ -116,7 +112,7 @@ channels = [
   "conda-forge",  # Force it for docs, not available in defaults
 ]
 [tool.pixi.feature.docs.tasks]
-docs = { cmd = "python -m sphinx.cmd.build -M dirhtml . _build", cwd = "docs", depends-on = ["install-conda"] }
+docs = { cmd = "python -m sphinx.cmd.build -M dirhtml . _build", cwd = "docs" }
 serve = { cmd = "python -m http.server", cwd = "docs/_build/dirhtml" }
 clean = { cmd = "rm -rf _build", cwd = "docs" }
 
@@ -129,7 +125,7 @@ sphinx-copybutton = "*"
 sphinx-design = "*"
 
 [tool.pixi.feature.test.tasks]
-install-self = { cmd = "python -m conda pypi install --editable . --yes", depends-on = ["install-conda"], env = { CONDA_SOLVER = "libmamba" } }
+install-self = { cmd = "python -m conda pypi install --editable . --yes", env = { CONDA_SOLVER = "libmamba" } }
 test = { cmd = "python -m pytest --cov --cov-report=term-missing --cov-report=xml", depends-on = ["install-self"], env = { CONDA_SOLVER = "libmamba" } }
 coverage = { cmd = "python -m coverage html", depends-on = ["test"], description = "Run tests and generate an HTML coverage report" }
 coverage-serve = { cmd = "python -m http.server 0 --bind 127.0.0.1 --directory htmlcov", depends-on = ["coverage"], description = "Run tests and serve the HTML coverage report locally" }
@@ -158,7 +154,7 @@ pytest-mock = "*"
 ty = "==0.0.78"
 
 [tool.pixi.feature.typecheck.tasks]
-typecheck = { cmd = "ty check", depends-on = ["install-conda"] }
+typecheck = "ty check"
 
 [tool.pixi.feature.py311.dependencies]
 python = "3.11.*"

@@ -19,15 +19,16 @@ environments:
   build:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
+    - url: https://conda.anaconda.org/conda-canary/label/dev/
     packages:
       linux-64:
+      - conda: https://conda.anaconda.org/conda-canary/label/dev/linux-64/conda-26.10.0.84+g512200eda-py315_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/bzip2-1.0.8-hda65f42_10.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/c-ares-1.34.9-hebe6cf0_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/cffi-2.1.1-py315h0a45a71_4.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/chardet-7.7.0-py315h4aa9e2b_2.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/charset-normalizer-3.5.3-h1114479_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/conda-26.10.0-py315h433d357_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/cpp-expected-1.3.1-h171cf75_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/cryptography-50.0.2-py311hc91d8b8_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/dbus-1.16.2-he8c428d_2.conda
@@ -243,6 +244,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/urllib3-2.8.0-pyh5ded981_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
       osx-arm64:
+      - conda: https://conda.anaconda.org/conda-canary/label/dev/osx-arm64/conda-26.10.0.84+g512200eda-py315_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/anaconda-auth-0.15.3-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/anaconda-cli-base-0.9.1-pyhc364b38_0.conda
@@ -371,7 +373,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/cctools_impl_osx-arm64-1030.6.3-llvm23_1_hf5e010b_7.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/cffi-2.1.1-py315h71aaffb_4.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/chardet-7.7.0-py315h0c34f12_2.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/conda-26.10.0-py315habbd475_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/cpp-expected-1.3.1-h3feff0a_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/cryptography-50.0.2-py311h4ae9a88_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/fmt-12.1.0-h99e4e11_1.conda
@@ -462,6 +463,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zlib-ng-2.3.3-h31dac16_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.5.7-hf451053_7.conda
       win-64:
+      - conda: https://conda.anaconda.org/conda-canary/label/dev/win-64/conda-26.10.0.84+g512200eda-py315_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/anaconda-auth-0.15.3-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/anaconda-cli-base-0.9.1-pyhc364b38_0.conda
@@ -589,7 +591,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/cffi-2.1.1-py315hbb43fd6_4.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/chardet-7.7.0-py315h4c1998f_2.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/charset-normalizer-3.5.3-hdf863ae_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/win-64/conda-26.10.0-py315h9b8d8fa_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/cpp-expected-1.3.1-h477610d_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/cryptography-50.0.2-py311h8b8ddd7_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/fmt-12.1.0-h1ced75a_1.conda
@@ -670,13 +671,14 @@ environments:
   default:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
+    - url: https://conda.anaconda.org/conda-canary/label/dev/
     packages:
       linux-64:
+      - conda: https://conda.anaconda.org/conda-canary/label/dev/linux-64/conda-26.10.0.84+g512200eda-py315_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/bzip2-1.0.8-hda65f42_10.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/c-ares-1.34.9-hebe6cf0_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/charset-normalizer-3.5.3-h1114479_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/conda-26.10.0-py315h433d357_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/cpp-expected-1.3.1-h171cf75_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/fmt-12.1.0-h76c4fd7_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/icu-78.3-py310h44b86e0_2.conda
@@ -783,6 +785,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/urllib3-2.8.0-pyh5ded981_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
       osx-arm64:
+      - conda: https://conda.anaconda.org/conda-canary/label/dev/osx-arm64/conda-26.10.0.84+g512200eda-py315_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/annotated-types-0.8.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/anyio-4.16.0-pyh5ded981_1.conda
@@ -842,7 +845,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/bzip2-1.0.8-h4e30115_10.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/c-ares-1.34.9-h74c22ad_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/conda-26.10.0-py315habbd475_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/cpp-expected-1.3.1-h3feff0a_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/fmt-12.1.0-h99e4e11_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/howardhinnant_date-3.0.5-h4ddebb9_0.conda
@@ -889,6 +891,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/yaml-cpp-0.8.0-h784d473_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.5.7-hf451053_7.conda
       win-64:
+      - conda: https://conda.anaconda.org/conda-canary/label/dev/win-64/conda-26.10.0.84+g512200eda-py315_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/annotated-types-0.8.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/anyio-4.16.0-pyh5ded981_1.conda
@@ -947,7 +950,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/bzip2-1.0.8-h0ad9c76_10.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/charset-normalizer-3.5.3-hdf863ae_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/win-64/conda-26.10.0-py315h9b8d8fa_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/cpp-expected-1.3.1-h477610d_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/fmt-12.1.0-h1ced75a_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/icu-78.3-h5112557_2.conda
@@ -995,14 +997,15 @@ environments:
   dev:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
+    - url: https://conda.anaconda.org/conda-canary/label/dev/
     packages:
       linux-64:
+      - conda: https://conda.anaconda.org/conda-canary/label/dev/linux-64/conda-26.10.0.84+g512200eda-py311_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/backports.zstd-1.8.0-py311hdac8cdf_2.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/bzip2-1.0.8-hda65f42_10.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/c-ares-1.34.9-hebe6cf0_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/charset-normalizer-3.5.3-h1114479_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/conda-26.10.0-py311hf8ae3fa_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/cpp-expected-1.3.1-h171cf75_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/fmt-12.1.0-h76c4fd7_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/keyutils-1.6.3-h7cc23a3_1.conda
@@ -1110,6 +1113,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/wheel-0.48.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
       osx-arm64:
+      - conda: https://conda.anaconda.org/conda-canary/label/dev/osx-arm64/conda-26.10.0.84+g512200eda-py311_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/annotated-types-0.8.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/anyio-4.16.0-pyh5ded981_1.conda
@@ -1170,7 +1174,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/backports.zstd-1.8.0-py311h92cd9ba_2.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/bzip2-1.0.8-h4e30115_10.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/c-ares-1.34.9-h74c22ad_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/conda-26.10.0-py311h9542927_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/cpp-expected-1.3.1-h3feff0a_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/fmt-12.1.0-h99e4e11_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/krb5-1.22.2-h34f8a20_2.conda
@@ -1215,6 +1218,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/yaml-cpp-0.8.0-h784d473_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.5.7-hf451053_7.conda
       win-64:
+      - conda: https://conda.anaconda.org/conda-canary/label/dev/win-64/conda-26.10.0.84+g512200eda-py311_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/annotated-types-0.8.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/anyio-4.16.0-pyh5ded981_1.conda
@@ -1274,7 +1278,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/backports.zstd-1.8.0-py311h59ca64c_2.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/bzip2-1.0.8-h0ad9c76_10.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/charset-normalizer-3.5.3-hdf863ae_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/win-64/conda-26.10.0-py311h86c7a16_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/cpp-expected-1.3.1-h477610d_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/fmt-12.1.0-h1ced75a_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/icu-78.3-h5112557_2.conda
@@ -1322,14 +1325,15 @@ environments:
   docs:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
+    - url: https://conda.anaconda.org/conda-canary/label/dev/
     packages:
       linux-64:
+      - conda: https://conda.anaconda.org/conda-canary/label/dev/linux-64/conda-26.10.0.84+g512200eda-py311_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/backports.zstd-1.8.0-py311hdac8cdf_2.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/bzip2-1.0.8-hda65f42_10.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/c-ares-1.34.9-hebe6cf0_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/charset-normalizer-3.5.3-h1114479_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/conda-26.10.0-py311hf8ae3fa_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/cpp-expected-1.3.1-h171cf75_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/fmt-12.1.0-h76c4fd7_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/keyutils-1.6.3-h7cc23a3_1.conda
@@ -1465,6 +1469,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/wheel-0.48.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
       osx-arm64:
+      - conda: https://conda.anaconda.org/conda-canary/label/dev/osx-arm64/conda-26.10.0.84+g512200eda-py311_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/accessible-pygments-0.0.5-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/alabaster-1.0.0-pyhd8ed1ab_1.conda
@@ -1551,7 +1556,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/backports.zstd-1.8.0-py311h92cd9ba_2.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/bzip2-1.0.8-h4e30115_10.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/c-ares-1.34.9-h74c22ad_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/conda-26.10.0-py311h9542927_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/cpp-expected-1.3.1-h3feff0a_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/fmt-12.1.0-h99e4e11_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/krb5-1.22.2-h34f8a20_2.conda
@@ -1598,6 +1602,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/yaml-cpp-0.8.0-h784d473_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.5.7-hf451053_7.conda
       win-64:
+      - conda: https://conda.anaconda.org/conda-canary/label/dev/win-64/conda-26.10.0.84+g512200eda-py311_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/accessible-pygments-0.0.5-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/alabaster-1.0.0-pyhd8ed1ab_1.conda
@@ -1683,7 +1688,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/backports.zstd-1.8.0-py311h59ca64c_2.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/bzip2-1.0.8-h0ad9c76_10.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/charset-normalizer-3.5.3-hdf863ae_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/win-64/conda-26.10.0-py311h86c7a16_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/cpp-expected-1.3.1-h477610d_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/fmt-12.1.0-h1ced75a_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/icu-78.3-h5112557_2.conda
@@ -1733,15 +1737,16 @@ environments:
   test-py311:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
+    - url: https://conda.anaconda.org/conda-canary/label/dev/
     packages:
       linux-64:
+      - conda: https://conda.anaconda.org/conda-canary/label/dev/linux-64/conda-26.10.0.84+g512200eda-py311_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/backports.zstd-1.8.0-py311hdac8cdf_2.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/bzip2-1.0.8-hda65f42_10.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/c-ares-1.34.9-hebe6cf0_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/cffi-2.1.1-py311h904a5e5_4.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/charset-normalizer-3.5.3-h1114479_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/conda-26.10.0-py311hf8ae3fa_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/coverage-7.17.5-py311h364832d_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/cpp-expected-1.3.1-h171cf75_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/fmt-12.1.0-h76c4fd7_1.conda
@@ -1876,6 +1881,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/wheel-0.48.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
       osx-arm64:
+      - conda: https://conda.anaconda.org/conda-canary/label/dev/osx-arm64/conda-26.10.0.84+g512200eda-py311_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/annotated-types-0.8.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/anyio-4.16.0-pyh5ded981_1.conda
@@ -1960,7 +1966,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/bzip2-1.0.8-h4e30115_10.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/c-ares-1.34.9-h74c22ad_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/cffi-2.1.1-py311h2e98d63_4.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/conda-26.10.0-py311h9542927_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/coverage-7.17.5-py311h3f6aea8_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/cpp-expected-1.3.1-h3feff0a_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/fmt-12.1.0-h99e4e11_1.conda
@@ -2009,6 +2014,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/yaml-cpp-0.8.0-h784d473_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.5.7-hf451053_7.conda
       win-64:
+      - conda: https://conda.anaconda.org/conda-canary/label/dev/win-64/conda-26.10.0.84+g512200eda-py311_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/annotated-types-0.8.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/anyio-4.16.0-pyh5ded981_1.conda
@@ -2092,7 +2098,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/bzip2-1.0.8-h0ad9c76_10.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/cffi-2.1.1-py311h3485c13_4.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/charset-normalizer-3.5.3-hdf863ae_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/win-64/conda-26.10.0-py311h86c7a16_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/coverage-7.17.5-py311h9780b63_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/cpp-expected-1.3.1-h477610d_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/fmt-12.1.0-h1ced75a_1.conda
@@ -2144,15 +2149,16 @@ environments:
   test-py312:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
+    - url: https://conda.anaconda.org/conda-canary/label/dev/
     packages:
       linux-64:
+      - conda: https://conda.anaconda.org/conda-canary/label/dev/linux-64/conda-26.10.0.84+g512200eda-py312_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/backports.zstd-1.8.0-py312hf114f2f_2.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/bzip2-1.0.8-hda65f42_10.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/c-ares-1.34.9-hebe6cf0_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/cffi-2.1.1-py312h703531f_4.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/charset-normalizer-3.5.3-h1114479_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/conda-26.10.0-py312h20c3967_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/coverage-7.17.5-py312h8b7ec3f_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/cpp-expected-1.3.1-h171cf75_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/fmt-12.1.0-h76c4fd7_1.conda
@@ -2287,6 +2293,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/wheel-0.48.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
       osx-arm64:
+      - conda: https://conda.anaconda.org/conda-canary/label/dev/osx-arm64/conda-26.10.0.84+g512200eda-py312_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/annotated-types-0.8.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/anyio-4.16.0-pyh5ded981_1.conda
@@ -2371,7 +2378,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/bzip2-1.0.8-h4e30115_10.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/c-ares-1.34.9-h74c22ad_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/cffi-2.1.1-py312hc892d8b_4.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/conda-26.10.0-py312h90648fe_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/coverage-7.17.5-py312h70663e9_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/cpp-expected-1.3.1-h3feff0a_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/fmt-12.1.0-h99e4e11_1.conda
@@ -2420,6 +2426,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/yaml-cpp-0.8.0-h784d473_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.5.7-hf451053_7.conda
       win-64:
+      - conda: https://conda.anaconda.org/conda-canary/label/dev/win-64/conda-26.10.0.84+g512200eda-py312_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/annotated-types-0.8.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/anyio-4.16.0-pyh5ded981_1.conda
@@ -2503,7 +2510,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/bzip2-1.0.8-h0ad9c76_10.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/cffi-2.1.1-py312he06e257_4.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/charset-normalizer-3.5.3-hdf863ae_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/win-64/conda-26.10.0-py312h209ec74_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/coverage-7.17.5-py312h86e620d_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/cpp-expected-1.3.1-h477610d_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/fmt-12.1.0-h1ced75a_1.conda
@@ -2555,15 +2561,16 @@ environments:
   test-py313:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
+    - url: https://conda.anaconda.org/conda-canary/label/dev/
     packages:
       linux-64:
+      - conda: https://conda.anaconda.org/conda-canary/label/dev/linux-64/conda-26.10.0.84+g512200eda-py313_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/backports.zstd-1.8.0-py313h524ba91_2.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/bzip2-1.0.8-hda65f42_10.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/c-ares-1.34.9-hebe6cf0_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/cffi-2.1.1-py313ha52865f_4.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/charset-normalizer-3.5.3-h1114479_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/conda-26.10.0-py313hd5f5364_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/coverage-7.17.5-py313h2af15c8_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/cpp-expected-1.3.1-h171cf75_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/fmt-12.1.0-h76c4fd7_1.conda
@@ -2696,6 +2703,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/virtualenv-21.15.13-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
       osx-arm64:
+      - conda: https://conda.anaconda.org/conda-canary/label/dev/osx-arm64/conda-26.10.0.84+g512200eda-py313_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/annotated-types-0.8.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/anyio-4.16.0-pyh5ded981_1.conda
@@ -2779,7 +2787,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/bzip2-1.0.8-h4e30115_10.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/c-ares-1.34.9-h74c22ad_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/cffi-2.1.1-py313h056b358_4.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/conda-26.10.0-py313hd75e819_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/coverage-7.17.5-py313ha53d47b_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/cpp-expected-1.3.1-h3feff0a_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/fmt-12.1.0-h99e4e11_1.conda
@@ -2829,6 +2836,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/yaml-cpp-0.8.0-h784d473_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.5.7-hf451053_7.conda
       win-64:
+      - conda: https://conda.anaconda.org/conda-canary/label/dev/win-64/conda-26.10.0.84+g512200eda-py313_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/annotated-types-0.8.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/anyio-4.16.0-pyh5ded981_1.conda
@@ -2911,7 +2919,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/bzip2-1.0.8-h0ad9c76_10.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/cffi-2.1.1-py313h5ea7bf4_4.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/charset-normalizer-3.5.3-hdf863ae_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/win-64/conda-26.10.0-py313h82aeca2_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/coverage-7.17.5-py313h4a9cc31_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/cpp-expected-1.3.1-h477610d_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/fmt-12.1.0-h1ced75a_1.conda
@@ -2964,14 +2971,15 @@ environments:
   test-py314:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
+    - url: https://conda.anaconda.org/conda-canary/label/dev/
     packages:
       linux-64:
+      - conda: https://conda.anaconda.org/conda-canary/label/dev/linux-64/conda-26.10.0.84+g512200eda-py314_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/bzip2-1.0.8-hda65f42_10.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/c-ares-1.34.9-hebe6cf0_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/cffi-2.1.1-py314h8d76f0c_4.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/charset-normalizer-3.5.3-h1114479_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/conda-26.10.0-py314h9e666f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/coverage-7.17.5-py314h93e9acf_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/cpp-expected-1.3.1-h171cf75_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/fmt-12.1.0-h76c4fd7_1.conda
@@ -3105,6 +3113,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/virtualenv-21.15.13-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
       osx-arm64:
+      - conda: https://conda.anaconda.org/conda-canary/label/dev/osx-arm64/conda-26.10.0.84+g512200eda-py314_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/annotated-types-0.8.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/anyio-4.16.0-pyh5ded981_1.conda
@@ -3188,7 +3197,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/bzip2-1.0.8-h4e30115_10.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/c-ares-1.34.9-h74c22ad_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/cffi-2.1.1-py314h618e29d_4.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/conda-26.10.0-py314hb1e8f34_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/coverage-7.17.5-py314h0e0a800_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/cpp-expected-1.3.1-h3feff0a_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/fmt-12.1.0-h99e4e11_1.conda
@@ -3238,6 +3246,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/yaml-cpp-0.8.0-h784d473_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.5.7-hf451053_7.conda
       win-64:
+      - conda: https://conda.anaconda.org/conda-canary/label/dev/win-64/conda-26.10.0.84+g512200eda-py314_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/annotated-types-0.8.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/anyio-4.16.0-pyh5ded981_1.conda
@@ -3320,7 +3329,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/bzip2-1.0.8-h0ad9c76_10.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/cffi-2.1.1-py314h5a2d7ad_4.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/charset-normalizer-3.5.3-hdf863ae_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/win-64/conda-26.10.0-py314hb821551_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/coverage-7.17.5-py314hf7b817b_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/cpp-expected-1.3.1-h477610d_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/fmt-12.1.0-h1ced75a_1.conda
@@ -3373,14 +3381,15 @@ environments:
   test-py315:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
+    - url: https://conda.anaconda.org/conda-canary/label/dev/
     packages:
       linux-64:
+      - conda: https://conda.anaconda.org/conda-canary/label/dev/linux-64/conda-26.10.0.84+g512200eda-py315_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/bzip2-1.0.8-hda65f42_10.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/c-ares-1.34.9-hebe6cf0_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/cffi-2.1.1-py315h0a45a71_4.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/charset-normalizer-3.5.3-h1114479_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/conda-26.10.0-py315h433d357_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/coverage-7.17.5-py315h4aa9e2b_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/cpp-expected-1.3.1-h171cf75_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/fmt-12.1.0-h76c4fd7_1.conda
@@ -3514,6 +3523,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/virtualenv-21.15.13-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
       osx-arm64:
+      - conda: https://conda.anaconda.org/conda-canary/label/dev/osx-arm64/conda-26.10.0.84+g512200eda-py315_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/annotated-types-0.8.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/anyio-4.16.0-pyh5ded981_1.conda
@@ -3597,7 +3607,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/bzip2-1.0.8-h4e30115_10.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/c-ares-1.34.9-h74c22ad_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/cffi-2.1.1-py315h71aaffb_4.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/conda-26.10.0-py315habbd475_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/coverage-7.17.5-py315hbb77c16_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/cpp-expected-1.3.1-h3feff0a_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/fmt-12.1.0-h99e4e11_1.conda
@@ -3648,6 +3657,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/yaml-cpp-0.8.0-h784d473_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.5.7-hf451053_7.conda
       win-64:
+      - conda: https://conda.anaconda.org/conda-canary/label/dev/win-64/conda-26.10.0.84+g512200eda-py315_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/annotated-types-0.8.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/anyio-4.16.0-pyh5ded981_1.conda
@@ -3730,7 +3740,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/bzip2-1.0.8-h0ad9c76_10.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/cffi-2.1.1-py315hbb43fd6_4.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/charset-normalizer-3.5.3-hdf863ae_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/win-64/conda-26.10.0-py315h9b8d8fa_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/coverage-7.17.5-py315hac83efa_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/cpp-expected-1.3.1-h477610d_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/fmt-12.1.0-h1ced75a_1.conda
@@ -3782,13 +3791,14 @@ environments:
   typecheck:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
+    - url: https://conda.anaconda.org/conda-canary/label/dev/
     packages:
       linux-64:
+      - conda: https://conda.anaconda.org/conda-canary/label/dev/linux-64/conda-26.10.0.84+g512200eda-py315_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/bzip2-1.0.8-hda65f42_10.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/c-ares-1.34.9-hebe6cf0_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/charset-normalizer-3.5.3-h1114479_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/conda-26.10.0-py315h433d357_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/cpp-expected-1.3.1-h171cf75_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/fmt-12.1.0-h76c4fd7_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/icu-78.3-py310h44b86e0_2.conda
@@ -3901,6 +3911,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/urllib3-2.8.0-pyh5ded981_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
       osx-arm64:
+      - conda: https://conda.anaconda.org/conda-canary/label/dev/osx-arm64/conda-26.10.0.84+g512200eda-py315_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/annotated-types-0.8.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/anyio-4.16.0-pyh5ded981_1.conda
@@ -3965,7 +3976,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/bzip2-1.0.8-h4e30115_10.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/c-ares-1.34.9-h74c22ad_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/conda-26.10.0-py315habbd475_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/cpp-expected-1.3.1-h3feff0a_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/fmt-12.1.0-h99e4e11_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/howardhinnant_date-3.0.5-h4ddebb9_0.conda
@@ -4013,6 +4023,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/yaml-cpp-0.8.0-h784d473_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.5.7-hf451053_7.conda
       win-64:
+      - conda: https://conda.anaconda.org/conda-canary/label/dev/win-64/conda-26.10.0.84+g512200eda-py315_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/annotated-types-0.8.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/anyio-4.16.0-pyh5ded981_1.conda
@@ -4076,7 +4087,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/bzip2-1.0.8-h0ad9c76_10.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/charset-normalizer-3.5.3-hdf863ae_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/win-64/conda-26.10.0-py315h9b8d8fa_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/cpp-expected-1.3.1-h477610d_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/fmt-12.1.0-h1ced75a_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/icu-78.3-h5112557_2.conda
@@ -4123,6 +4133,584 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/yaml-cpp-0.8.0-h5112557_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/zstd-1.5.7-h534d264_7.conda
 packages:
+- conda: https://conda.anaconda.org/conda-canary/label/dev/linux-64/conda-26.10.0.84+g512200eda-py311_0.conda
+  sha256: 08f64033955fd03905de33e4e4e146929f873348204a70dcace7143f828604e9
+  md5: 5aa43713ecf93afabce6454de685f659
+  depends:
+  - archspec >=0.2.3
+  - backports.zstd >=1.3.0
+  - boltons >=23.0.0
+  - charset-normalizer
+  - conda-libmamba-solver >=26.7.0
+  - conda-lockfiles >=0.2.2
+  - conda-package-handling >=2.2.0
+  - conda-pycosat-solver >=26.10.0
+  - conda-pypi >=0.13.0
+  - conda-rattler-solver >=26.10.2
+  - conda-self >=0.3.0
+  - distro >=1.5.0
+  - frozendict >=2.4.2
+  - menuinst >=2
+  - msgpack-python >=1.1.1
+  - packaging >=26.3
+  - platformdirs >=3.10.0
+  - pluggy >=1.6.0
+  - pycosat >=0.6.3
+  - python >=3.11,<3.12.0a0
+  - requests >=2.28.0,<3
+  - ruamel.yaml >=0.11.14,<0.20
+  - setuptools >=60.0.0
+  - tqdm >=4
+  - truststore >=0.8.0
+  constrains:
+  - ca-certificates >=2026.10.19
+  - certifi >=2026.10.19
+  - conda-build >=25.9
+  - conda-content-trust >=0.3.0
+  - conda-env >=2.6
+  license: BSD-3-Clause
+  size: 1449141
+  timestamp: 1796328347598
+- conda: https://conda.anaconda.org/conda-canary/label/dev/linux-64/conda-26.10.0.84+g512200eda-py312_0.conda
+  sha256: 6d0253e531b2bcf1d07c54edb2b38dd8e13d9ebb86652069bc94e536f879b61a
+  md5: 6e0d915f0d68fec68ad0ce35828cc1a2
+  depends:
+  - archspec >=0.2.3
+  - backports.zstd >=1.3.0
+  - boltons >=23.0.0
+  - charset-normalizer
+  - conda-libmamba-solver >=26.7.0
+  - conda-lockfiles >=0.2.2
+  - conda-package-handling >=2.2.0
+  - conda-pycosat-solver >=26.10.0
+  - conda-pypi >=0.13.0
+  - conda-rattler-solver >=26.10.2
+  - conda-self >=0.3.0
+  - distro >=1.5.0
+  - frozendict >=2.4.2
+  - menuinst >=2
+  - msgpack-python >=1.1.1
+  - packaging >=26.3
+  - platformdirs >=3.10.0
+  - pluggy >=1.6.0
+  - pycosat >=0.6.3
+  - python >=3.12,<3.13.0a0
+  - requests >=2.28.0,<3
+  - ruamel.yaml >=0.11.14,<0.20
+  - setuptools >=60.0.0
+  - tqdm >=4
+  - truststore >=0.8.0
+  constrains:
+  - ca-certificates >=2026.10.19
+  - certifi >=2026.10.19
+  - conda-build >=25.9
+  - conda-content-trust >=0.3.0
+  - conda-env >=2.6
+  license: BSD-3-Clause
+  size: 1414227
+  timestamp: 1796328317777
+- conda: https://conda.anaconda.org/conda-canary/label/dev/linux-64/conda-26.10.0.84+g512200eda-py313_0.conda
+  sha256: f87355668b69f198c7e8a7fabd3661326dae02c64f9302448bb1b5a4ec39d17a
+  md5: 7802d7e59cdd9f7c0c945138e03b1b8a
+  depends:
+  - archspec >=0.2.3
+  - backports.zstd >=1.3.0
+  - boltons >=23.0.0
+  - charset-normalizer
+  - conda-libmamba-solver >=26.7.0
+  - conda-lockfiles >=0.2.2
+  - conda-package-handling >=2.2.0
+  - conda-pycosat-solver >=26.10.0
+  - conda-pypi >=0.13.0
+  - conda-rattler-solver >=26.10.2
+  - conda-self >=0.3.0
+  - distro >=1.5.0
+  - frozendict >=2.4.2
+  - menuinst >=2
+  - msgpack-python >=1.1.1
+  - packaging >=26.3
+  - platformdirs >=3.10.0
+  - pluggy >=1.6.0
+  - pycosat >=0.6.3
+  - python >=3.13,<3.14.0a0
+  - python_abi 3.13.* *_cp313
+  - requests >=2.28.0,<3
+  - ruamel.yaml >=0.11.14,<0.20
+  - setuptools >=60.0.0
+  - tqdm >=4
+  - truststore >=0.8.0
+  constrains:
+  - ca-certificates >=2026.10.19
+  - certifi >=2026.10.19
+  - conda-build >=25.9
+  - conda-content-trust >=0.3.0
+  - conda-env >=2.6
+  license: BSD-3-Clause
+  size: 1440634
+  timestamp: 1796328377475
+- conda: https://conda.anaconda.org/conda-canary/label/dev/linux-64/conda-26.10.0.84+g512200eda-py314_0.conda
+  sha256: 5599008e3fff762086d0b2f38f8da7c601860f4a839bce7ff025a7c1a0045f19
+  md5: cf3a15ec5e0f102ad945f812e1262eb1
+  depends:
+  - archspec >=0.2.3
+  - boltons >=23.0.0
+  - charset-normalizer
+  - conda-libmamba-solver >=26.7.0
+  - conda-lockfiles >=0.2.2
+  - conda-package-handling >=2.2.0
+  - conda-pycosat-solver >=26.10.0
+  - conda-pypi >=0.13.0
+  - conda-rattler-solver >=26.10.2
+  - conda-self >=0.3.0
+  - distro >=1.5.0
+  - frozendict >=2.4.2
+  - menuinst >=2
+  - msgpack-python >=1.1.1
+  - packaging >=26.3
+  - platformdirs >=3.10.0
+  - pluggy >=1.6.0
+  - pycosat >=0.6.3
+  - python >=3.14,<3.15.0a0
+  - python_abi 3.14.* *_cp314
+  - requests >=2.28.0,<3
+  - ruamel.yaml >=0.11.14,<0.20
+  - setuptools >=60.0.0
+  - tqdm >=4
+  - truststore >=0.8.0
+  constrains:
+  - ca-certificates >=2026.10.19
+  - certifi >=2026.10.19
+  - conda-build >=25.9
+  - conda-content-trust >=0.3.0
+  - conda-env >=2.6
+  license: BSD-3-Clause
+  size: 1479646
+  timestamp: 1796328287099
+- conda: https://conda.anaconda.org/conda-canary/label/dev/linux-64/conda-26.10.0.84+g512200eda-py315_0.conda
+  sha256: 278014010258d56d598ef53dbd8135024d5891818abbbdc8a60f5ccdd25acfbb
+  md5: 75b360d4dbcf7e6a2373a4b4d31861d8
+  depends:
+  - archspec >=0.2.3
+  - boltons >=23.0.0
+  - charset-normalizer
+  - conda-libmamba-solver >=26.7.0
+  - conda-lockfiles >=0.2.2
+  - conda-package-handling >=2.2.0
+  - conda-pycosat-solver >=26.10.0
+  - conda-pypi >=0.13.0
+  - conda-rattler-solver >=26.10.2
+  - conda-self >=0.3.0
+  - distro >=1.5.0
+  - frozendict >=2.4.2
+  - menuinst >=2
+  - msgpack-python >=1.1.1
+  - packaging >=26.3
+  - platformdirs >=3.10.0
+  - pluggy >=1.6.0
+  - pycosat >=0.6.3
+  - python >=3.15,<3.16.0a0
+  - python_abi 3.15.* *_cp315
+  - requests >=2.28.0,<3
+  - ruamel.yaml >=0.11.14,<0.20
+  - setuptools >=60.0.0
+  - tqdm >=4
+  - truststore >=0.8.0
+  constrains:
+  - ca-certificates >=2026.10.19
+  - certifi >=2026.10.19
+  - conda-build >=25.9
+  - conda-content-trust >=0.3.0
+  - conda-env >=2.6
+  license: BSD-3-Clause
+  size: 1477104
+  timestamp: 1796328256054
+- conda: https://conda.anaconda.org/conda-canary/label/dev/osx-arm64/conda-26.10.0.84+g512200eda-py311_0.conda
+  sha256: b2489886d9af816c78ccc171d9ed4db513e2ecff9d15a9f24374dd67bdb818b5
+  md5: 17dcb5a1821f32c38a1336f7ff567fd1
+  depends:
+  - archspec >=0.2.3
+  - backports.zstd >=1.3.0
+  - boltons >=23.0.0
+  - charset-normalizer
+  - conda-libmamba-solver >=26.7.0
+  - conda-lockfiles >=0.2.2
+  - conda-package-handling >=2.2.0
+  - conda-pycosat-solver >=26.10.0
+  - conda-pypi >=0.13.0
+  - conda-rattler-solver >=26.10.2
+  - conda-self >=0.3.0
+  - distro >=1.5.0
+  - frozendict >=2.4.2
+  - menuinst >=2
+  - msgpack-python >=1.1.1
+  - packaging >=26.3
+  - platformdirs >=3.10.0
+  - pluggy >=1.6.0
+  - pycosat >=0.6.3
+  - python >=3.11,<3.12.0a0
+  - requests >=2.28.0,<3
+  - ruamel.yaml >=0.11.14,<0.20
+  - setuptools >=60.0.0
+  - tqdm >=4
+  - truststore >=0.8.0
+  constrains:
+  - ca-certificates >=2026.10.19
+  - certifi >=2026.10.19
+  - conda-build >=25.9
+  - conda-content-trust >=0.3.0
+  - conda-env >=2.6
+  license: BSD-3-Clause
+  size: 1449705
+  timestamp: 1796328599142
+- conda: https://conda.anaconda.org/conda-canary/label/dev/osx-arm64/conda-26.10.0.84+g512200eda-py312_0.conda
+  sha256: ad852f5cd149b3915159b840c3f3549e0d9fe4142959fe0f0b539db9205ba158
+  md5: 4686c0d6b998f16f8123d41c77b346f3
+  depends:
+  - archspec >=0.2.3
+  - backports.zstd >=1.3.0
+  - boltons >=23.0.0
+  - charset-normalizer
+  - conda-libmamba-solver >=26.7.0
+  - conda-lockfiles >=0.2.2
+  - conda-package-handling >=2.2.0
+  - conda-pycosat-solver >=26.10.0
+  - conda-pypi >=0.13.0
+  - conda-rattler-solver >=26.10.2
+  - conda-self >=0.3.0
+  - distro >=1.5.0
+  - frozendict >=2.4.2
+  - menuinst >=2
+  - msgpack-python >=1.1.1
+  - packaging >=26.3
+  - platformdirs >=3.10.0
+  - pluggy >=1.6.0
+  - pycosat >=0.6.3
+  - python >=3.12,<3.13.0a0
+  - requests >=2.28.0,<3
+  - ruamel.yaml >=0.11.14,<0.20
+  - setuptools >=60.0.0
+  - tqdm >=4
+  - truststore >=0.8.0
+  constrains:
+  - ca-certificates >=2026.10.19
+  - certifi >=2026.10.19
+  - conda-build >=25.9
+  - conda-content-trust >=0.3.0
+  - conda-env >=2.6
+  license: BSD-3-Clause
+  size: 1416786
+  timestamp: 1796328393453
+- conda: https://conda.anaconda.org/conda-canary/label/dev/osx-arm64/conda-26.10.0.84+g512200eda-py313_0.conda
+  sha256: 2fcfa7858c8eae4ec058734221b2ed499e0b15a5715e3a8d9caca5c28c318b3f
+  md5: 2ca4b2359077188c9d8368d14a4974be
+  depends:
+  - archspec >=0.2.3
+  - backports.zstd >=1.3.0
+  - boltons >=23.0.0
+  - charset-normalizer
+  - conda-libmamba-solver >=26.7.0
+  - conda-lockfiles >=0.2.2
+  - conda-package-handling >=2.2.0
+  - conda-pycosat-solver >=26.10.0
+  - conda-pypi >=0.13.0
+  - conda-rattler-solver >=26.10.2
+  - conda-self >=0.3.0
+  - distro >=1.5.0
+  - frozendict >=2.4.2
+  - menuinst >=2
+  - msgpack-python >=1.1.1
+  - packaging >=26.3
+  - platformdirs >=3.10.0
+  - pluggy >=1.6.0
+  - pycosat >=0.6.3
+  - python >=3.13,<3.14.0a0
+  - python_abi 3.13.* *_cp313
+  - requests >=2.28.0,<3
+  - ruamel.yaml >=0.11.14,<0.20
+  - setuptools >=60.0.0
+  - tqdm >=4
+  - truststore >=0.8.0
+  constrains:
+  - ca-certificates >=2026.10.19
+  - certifi >=2026.10.19
+  - conda-build >=25.9
+  - conda-content-trust >=0.3.0
+  - conda-env >=2.6
+  license: BSD-3-Clause
+  size: 1439463
+  timestamp: 1796328462114
+- conda: https://conda.anaconda.org/conda-canary/label/dev/osx-arm64/conda-26.10.0.84+g512200eda-py314_0.conda
+  sha256: 720fa434e2f8762737dcd426808d6af20842118b564b28cf45b9ee2a5d38e49e
+  md5: f14431944a6ca0098e98c8ddbf0f2997
+  depends:
+  - archspec >=0.2.3
+  - boltons >=23.0.0
+  - charset-normalizer
+  - conda-libmamba-solver >=26.7.0
+  - conda-lockfiles >=0.2.2
+  - conda-package-handling >=2.2.0
+  - conda-pycosat-solver >=26.10.0
+  - conda-pypi >=0.13.0
+  - conda-rattler-solver >=26.10.2
+  - conda-self >=0.3.0
+  - distro >=1.5.0
+  - frozendict >=2.4.2
+  - menuinst >=2
+  - msgpack-python >=1.1.1
+  - packaging >=26.3
+  - platformdirs >=3.10.0
+  - pluggy >=1.6.0
+  - pycosat >=0.6.3
+  - python >=3.14,<3.15.0a0
+  - python_abi 3.14.* *_cp314
+  - requests >=2.28.0,<3
+  - ruamel.yaml >=0.11.14,<0.20
+  - setuptools >=60.0.0
+  - tqdm >=4
+  - truststore >=0.8.0
+  constrains:
+  - ca-certificates >=2026.10.19
+  - certifi >=2026.10.19
+  - conda-build >=25.9
+  - conda-content-trust >=0.3.0
+  - conda-env >=2.6
+  license: BSD-3-Clause
+  size: 1479240
+  timestamp: 1796328531091
+- conda: https://conda.anaconda.org/conda-canary/label/dev/osx-arm64/conda-26.10.0.84+g512200eda-py315_0.conda
+  sha256: 0cda61a55a66824081205f67c0c46dbe7b9d9944909b22c205995ac64e83923e
+  md5: d21b014d9bab721390e15d8ec2877689
+  depends:
+  - archspec >=0.2.3
+  - boltons >=23.0.0
+  - charset-normalizer
+  - conda-libmamba-solver >=26.7.0
+  - conda-lockfiles >=0.2.2
+  - conda-package-handling >=2.2.0
+  - conda-pycosat-solver >=26.10.0
+  - conda-pypi >=0.13.0
+  - conda-rattler-solver >=26.10.2
+  - conda-self >=0.3.0
+  - distro >=1.5.0
+  - frozendict >=2.4.2
+  - menuinst >=2
+  - msgpack-python >=1.1.1
+  - packaging >=26.3
+  - platformdirs >=3.10.0
+  - pluggy >=1.6.0
+  - pycosat >=0.6.3
+  - python >=3.15,<3.16.0a0
+  - python_abi 3.15.* *_cp315
+  - requests >=2.28.0,<3
+  - ruamel.yaml >=0.11.14,<0.20
+  - setuptools >=60.0.0
+  - tqdm >=4
+  - truststore >=0.8.0
+  constrains:
+  - ca-certificates >=2026.10.19
+  - certifi >=2026.10.19
+  - conda-build >=25.9
+  - conda-content-trust >=0.3.0
+  - conda-env >=2.6
+  license: BSD-3-Clause
+  size: 1478692
+  timestamp: 1796328338170
+- conda: https://conda.anaconda.org/conda-canary/label/dev/win-64/conda-26.10.0.84+g512200eda-py311_0.conda
+  sha256: 7934c35c6fa0c1885868ad3e7f11bae918024dd1795bdffa54ea008653233cc0
+  md5: 5e86d0040fc2865f8de70db6062c9573
+  depends:
+  - archspec >=0.2.3
+  - backports.zstd >=1.3.0
+  - boltons >=23.0.0
+  - charset-normalizer
+  - conda-launchers >=24.7.1
+  - conda-libmamba-solver >=26.7.0
+  - conda-lockfiles >=0.2.2
+  - conda-package-handling >=2.2.0
+  - conda-pycosat-solver >=26.10.0
+  - conda-pypi >=0.13.0
+  - conda-rattler-solver >=26.10.2
+  - conda-self >=0.3.0
+  - distro >=1.5.0
+  - frozendict >=2.4.2
+  - menuinst >=2
+  - msgpack-python >=1.1.1
+  - packaging >=26.3
+  - platformdirs >=3.10.0
+  - pluggy >=1.6.0
+  - pycosat >=0.6.3
+  - python >=3.11,<3.12.0a0
+  - requests >=2.28.0,<3
+  - ruamel.yaml >=0.11.14,<0.20
+  - setuptools >=60.0.0
+  - tqdm >=4
+  - truststore >=0.8.0
+  constrains:
+  - ca-certificates >=2026.10.19
+  - certifi >=2026.10.19
+  - conda-build >=25.9
+  - conda-content-trust >=0.3.0
+  - conda-env >=2.6
+  license: BSD-3-Clause
+  size: 1653896
+  timestamp: 1796328665773
+- conda: https://conda.anaconda.org/conda-canary/label/dev/win-64/conda-26.10.0.84+g512200eda-py312_0.conda
+  sha256: 5cf62491f4bea07f96fddc6dc6a648869827a3b8784cb88dbb8499417ff83266
+  md5: 07b84a7b0112afbd753ac7e40a02c32e
+  depends:
+  - archspec >=0.2.3
+  - backports.zstd >=1.3.0
+  - boltons >=23.0.0
+  - charset-normalizer
+  - conda-launchers >=24.7.1
+  - conda-libmamba-solver >=26.7.0
+  - conda-lockfiles >=0.2.2
+  - conda-package-handling >=2.2.0
+  - conda-pycosat-solver >=26.10.0
+  - conda-pypi >=0.13.0
+  - conda-rattler-solver >=26.10.2
+  - conda-self >=0.3.0
+  - distro >=1.5.0
+  - frozendict >=2.4.2
+  - menuinst >=2
+  - msgpack-python >=1.1.1
+  - packaging >=26.3
+  - platformdirs >=3.10.0
+  - pluggy >=1.6.0
+  - pycosat >=0.6.3
+  - python >=3.12,<3.13.0a0
+  - requests >=2.28.0,<3
+  - ruamel.yaml >=0.11.14,<0.20
+  - setuptools >=60.0.0
+  - tqdm >=4
+  - truststore >=0.8.0
+  constrains:
+  - ca-certificates >=2026.10.19
+  - certifi >=2026.10.19
+  - conda-build >=25.9
+  - conda-content-trust >=0.3.0
+  - conda-env >=2.6
+  license: BSD-3-Clause
+  size: 1619294
+  timestamp: 1796328583707
+- conda: https://conda.anaconda.org/conda-canary/label/dev/win-64/conda-26.10.0.84+g512200eda-py313_0.conda
+  sha256: 424613adc28c225a1ac7edc099791fb3d6dce7c7385ad6f129877f83379e1ea2
+  md5: ec9bc420c3bd35ec5743a798bf27de21
+  depends:
+  - archspec >=0.2.3
+  - backports.zstd >=1.3.0
+  - boltons >=23.0.0
+  - charset-normalizer
+  - conda-launchers >=24.7.1
+  - conda-libmamba-solver >=26.7.0
+  - conda-lockfiles >=0.2.2
+  - conda-package-handling >=2.2.0
+  - conda-pycosat-solver >=26.10.0
+  - conda-pypi >=0.13.0
+  - conda-rattler-solver >=26.10.2
+  - conda-self >=0.3.0
+  - distro >=1.5.0
+  - frozendict >=2.4.2
+  - menuinst >=2
+  - msgpack-python >=1.1.1
+  - packaging >=26.3
+  - platformdirs >=3.10.0
+  - pluggy >=1.6.0
+  - pycosat >=0.6.3
+  - python >=3.13,<3.14.0a0
+  - python_abi 3.13.* *_cp313
+  - requests >=2.28.0,<3
+  - ruamel.yaml >=0.11.14,<0.20
+  - setuptools >=60.0.0
+  - tqdm >=4
+  - truststore >=0.8.0
+  constrains:
+  - ca-certificates >=2026.10.19
+  - certifi >=2026.10.19
+  - conda-build >=25.9
+  - conda-content-trust >=0.3.0
+  - conda-env >=2.6
+  license: BSD-3-Clause
+  size: 1631570
+  timestamp: 1796328424199
+- conda: https://conda.anaconda.org/conda-canary/label/dev/win-64/conda-26.10.0.84+g512200eda-py314_0.conda
+  sha256: 75bd75adace04875914e3edf34698896a245be23549f1bdff2c4c07f2424a331
+  md5: 503735e94b676d123d564b34c6007d20
+  depends:
+  - archspec >=0.2.3
+  - boltons >=23.0.0
+  - charset-normalizer
+  - conda-launchers >=24.7.1
+  - conda-libmamba-solver >=26.7.0
+  - conda-lockfiles >=0.2.2
+  - conda-package-handling >=2.2.0
+  - conda-pycosat-solver >=26.10.0
+  - conda-pypi >=0.13.0
+  - conda-rattler-solver >=26.10.2
+  - conda-self >=0.3.0
+  - distro >=1.5.0
+  - frozendict >=2.4.2
+  - menuinst >=2
+  - msgpack-python >=1.1.1
+  - packaging >=26.3
+  - platformdirs >=3.10.0
+  - pluggy >=1.6.0
+  - pycosat >=0.6.3
+  - python >=3.14,<3.15.0a0
+  - python_abi 3.14.* *_cp314
+  - requests >=2.28.0,<3
+  - ruamel.yaml >=0.11.14,<0.20
+  - setuptools >=60.0.0
+  - tqdm >=4
+  - truststore >=0.8.0
+  constrains:
+  - ca-certificates >=2026.10.19
+  - certifi >=2026.10.19
+  - conda-build >=25.9
+  - conda-content-trust >=0.3.0
+  - conda-env >=2.6
+  license: BSD-3-Clause
+  size: 1673197
+  timestamp: 1796328747519
+- conda: https://conda.anaconda.org/conda-canary/label/dev/win-64/conda-26.10.0.84+g512200eda-py315_0.conda
+  sha256: c8f4f32a46919546df0037b0eb085cf54f7839a8c523e91dd317515f0a06398e
+  md5: 5e4bc470fa03055f4391c878762afb16
+  depends:
+  - archspec >=0.2.3
+  - boltons >=23.0.0
+  - charset-normalizer
+  - conda-launchers >=24.7.1
+  - conda-libmamba-solver >=26.7.0
+  - conda-lockfiles >=0.2.2
+  - conda-package-handling >=2.2.0
+  - conda-pycosat-solver >=26.10.0
+  - conda-pypi >=0.13.0
+  - conda-rattler-solver >=26.10.2
+  - conda-self >=0.3.0
+  - distro >=1.5.0
+  - frozendict >=2.4.2
+  - menuinst >=2
+  - msgpack-python >=1.1.1
+  - packaging >=26.3
+  - platformdirs >=3.10.0
+  - pluggy >=1.6.0
+  - pycosat >=0.6.3
+  - python >=3.15,<3.16.0a0
+  - python_abi 3.15.* *_cp315
+  - requests >=2.28.0,<3
+  - ruamel.yaml >=0.11.14,<0.20
+  - setuptools >=60.0.0
+  - tqdm >=4
+  - truststore >=0.8.0
+  constrains:
+  - ca-certificates >=2026.10.19
+  - certifi >=2026.10.19
+  - conda-build >=25.9
+  - conda-content-trust >=0.3.0
+  - conda-env >=2.6
+  license: BSD-3-Clause
+  size: 1669080
+  timestamp: 1796328504878
 - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
   build_number: 20
   sha256: 1dd3fffd892081df9726d7eb7e0dea6198962ba775bd88842135a4ddb4deb3c9
@@ -4306,209 +4894,6 @@ packages:
   run_exports: {}
   size: 212812
   timestamp: 1795433160219
-- conda: https://conda.anaconda.org/conda-forge/linux-64/conda-26.10.0-py311hf8ae3fa_1.conda
-  sha256: 53f50dda79b47165d70316dd02c49dee379869523a212380cf4c4ef92a71390a
-  md5: a78411d1f0d14cbb722ea9b3ad6fcce4
-  depends:
-  - archspec >=0.2.3
-  - backports.zstd >=1.3.0
-  - boltons >=23.0.0
-  - charset-normalizer
-  - conda-package-handling >=2.2.0
-  - distro >=1.5.0
-  - frozendict >=2.4.2
-  - menuinst >=2
-  - msgpack-python >=1.1.1
-  - packaging >=26.3
-  - platformdirs >=3.10.0
-  - pluggy >=1.6.0
-  - pycosat >=0.6.3
-  - python
-  - requests >=2.28.0,<3
-  - ruamel.yaml >=0.11.14,<0.20
-  - setuptools >=60.0.0
-  - tqdm >=4
-  - truststore >=0.8.0
-  - conda-libmamba-solver >=26.7.0
-  - conda-lockfiles >=0.2.2
-  - conda-pycosat-solver >=26.10.0
-  - conda-pypi >=0.13.0
-  - conda-rattler-solver >=26.10.2
-  - conda-self >=0.3.0
-  - python_abi 3.11.* *_cp311
-  constrains:
-  - ca-certificates >=2026.10.19
-  - certifi >=2026.10.19
-  - conda-build >=25.9
-  - conda-content-trust >=0.3.0
-  - conda-env >=2.6
-  license: BSD-3-Clause
-  license_family: BSD
-  run_exports: {}
-  size: 1505153
-  timestamp: 1794320786763
-- conda: https://conda.anaconda.org/conda-forge/linux-64/conda-26.10.0-py312h20c3967_1.conda
-  sha256: 3a59724296c5bb03095852f5cb49135541cffec0921424e9f767808ed9cea5f8
-  md5: a2ddbf13a0301d1f5dc19ed67545ccb3
-  depends:
-  - archspec >=0.2.3
-  - backports.zstd >=1.3.0
-  - boltons >=23.0.0
-  - charset-normalizer
-  - conda-package-handling >=2.2.0
-  - distro >=1.5.0
-  - frozendict >=2.4.2
-  - menuinst >=2
-  - msgpack-python >=1.1.1
-  - packaging >=26.3
-  - platformdirs >=3.10.0
-  - pluggy >=1.6.0
-  - pycosat >=0.6.3
-  - python
-  - requests >=2.28.0,<3
-  - ruamel.yaml >=0.11.14,<0.20
-  - setuptools >=60.0.0
-  - tqdm >=4
-  - truststore >=0.8.0
-  - conda-libmamba-solver >=26.7.0
-  - conda-lockfiles >=0.2.2
-  - conda-pycosat-solver >=26.10.0
-  - conda-pypi >=0.13.0
-  - conda-rattler-solver >=26.10.2
-  - conda-self >=0.3.0
-  - python_abi 3.12.* *_cp312
-  constrains:
-  - ca-certificates >=2026.10.19
-  - certifi >=2026.10.19
-  - conda-build >=25.9
-  - conda-content-trust >=0.3.0
-  - conda-env >=2.6
-  license: BSD-3-Clause
-  license_family: BSD
-  run_exports: {}
-  size: 1466189
-  timestamp: 1794320786181
-- conda: https://conda.anaconda.org/conda-forge/linux-64/conda-26.10.0-py313hd5f5364_1.conda
-  sha256: 65ce9f609f8ae4421ca86eef3e3ebc349a30ead1601a9c413d3ae3670c5d63cd
-  md5: ec7a81ffe51f1a684eac0b2128cd8263
-  depends:
-  - archspec >=0.2.3
-  - backports.zstd >=1.3.0
-  - boltons >=23.0.0
-  - charset-normalizer
-  - conda-package-handling >=2.2.0
-  - distro >=1.5.0
-  - frozendict >=2.4.2
-  - menuinst >=2
-  - msgpack-python >=1.1.1
-  - packaging >=26.3
-  - platformdirs >=3.10.0
-  - pluggy >=1.6.0
-  - pycosat >=0.6.3
-  - python
-  - requests >=2.28.0,<3
-  - ruamel.yaml >=0.11.14,<0.20
-  - setuptools >=60.0.0
-  - tqdm >=4
-  - truststore >=0.8.0
-  - conda-libmamba-solver >=26.7.0
-  - conda-lockfiles >=0.2.2
-  - conda-pycosat-solver >=26.10.0
-  - conda-pypi >=0.13.0
-  - conda-rattler-solver >=26.10.2
-  - conda-self >=0.3.0
-  - python_abi 3.13.* *_cp313
-  constrains:
-  - ca-certificates >=2026.10.19
-  - certifi >=2026.10.19
-  - conda-build >=25.9
-  - conda-content-trust >=0.3.0
-  - conda-env >=2.6
-  license: BSD-3-Clause
-  license_family: BSD
-  run_exports: {}
-  size: 1489630
-  timestamp: 1794320775674
-- conda: https://conda.anaconda.org/conda-forge/linux-64/conda-26.10.0-py314h9e666f3_1.conda
-  sha256: b1623c8b675bdfa2079c01d404647003879b3d7966adc0131cc86420856cf362
-  md5: 3c6d43c702a1984872f03e8882d261c8
-  depends:
-  - archspec >=0.2.3
-  - boltons >=23.0.0
-  - charset-normalizer
-  - conda-package-handling >=2.2.0
-  - distro >=1.5.0
-  - frozendict >=2.4.2
-  - menuinst >=2
-  - msgpack-python >=1.1.1
-  - packaging >=26.3
-  - platformdirs >=3.10.0
-  - pluggy >=1.6.0
-  - pycosat >=0.6.3
-  - python
-  - requests >=2.28.0,<3
-  - ruamel.yaml >=0.11.14,<0.20
-  - setuptools >=60.0.0
-  - tqdm >=4
-  - truststore >=0.8.0
-  - conda-libmamba-solver >=26.7.0
-  - conda-lockfiles >=0.2.2
-  - conda-pycosat-solver >=26.10.0
-  - conda-pypi >=0.13.0
-  - conda-rattler-solver >=26.10.2
-  - conda-self >=0.3.0
-  - python_abi 3.14.* *_cp314
-  constrains:
-  - ca-certificates >=2026.10.19
-  - certifi >=2026.10.19
-  - conda-build >=25.9
-  - conda-content-trust >=0.3.0
-  - conda-env >=2.6
-  license: BSD-3-Clause
-  license_family: BSD
-  run_exports: {}
-  size: 1535864
-  timestamp: 1794320773774
-- conda: https://conda.anaconda.org/conda-forge/linux-64/conda-26.10.0-py315h433d357_1.conda
-  sha256: a3dd63a31dd56788110b885072bc436bb7b30830212a10007374815012065163
-  md5: fb311fec1853e422765ed2b44ef374b3
-  depends:
-  - archspec >=0.2.3
-  - boltons >=23.0.0
-  - charset-normalizer
-  - conda-package-handling >=2.2.0
-  - distro >=1.5.0
-  - frozendict >=2.4.2
-  - menuinst >=2
-  - msgpack-python >=1.1.1
-  - packaging >=26.3
-  - platformdirs >=3.10.0
-  - pluggy >=1.6.0
-  - pycosat >=0.6.3
-  - python
-  - requests >=2.28.0,<3
-  - ruamel.yaml >=0.11.14,<0.20
-  - setuptools >=60.0.0
-  - tqdm >=4
-  - truststore >=0.8.0
-  - conda-libmamba-solver >=26.7.0
-  - conda-lockfiles >=0.2.2
-  - conda-pycosat-solver >=26.10.0
-  - conda-pypi >=0.13.0
-  - conda-rattler-solver >=26.10.2
-  - conda-self >=0.3.0
-  - python_abi 3.15.* *_cp315
-  constrains:
-  - ca-certificates >=2026.10.19
-  - certifi >=2026.10.19
-  - conda-build >=25.9
-  - conda-content-trust >=0.3.0
-  - conda-env >=2.6
-  license: BSD-3-Clause
-  license_family: BSD
-  run_exports: {}
-  size: 1534987
-  timestamp: 1794320777321
 - conda: https://conda.anaconda.org/conda-forge/linux-64/coverage-7.17.5-py311h364832d_0.conda
   sha256: 5de9b3a401a504e6a5f508eca1afdea990bd50cf020787ca59d162e49820b232
   md5: 1280c9855497fc87c62448ab9369ae0a
@@ -9481,209 +9866,6 @@ packages:
   run_exports: {}
   size: 1175815
   timestamp: 1793688816928
-- conda: https://conda.anaconda.org/conda-forge/osx-arm64/conda-26.10.0-py311h9542927_1.conda
-  sha256: 0b11b7dfc1c842166c777450b60dadd4985c93a58723783c543f9bcc7b4adf97
-  md5: acaf74f6083d3d86bd4973e04954384f
-  depends:
-  - archspec >=0.2.3
-  - backports.zstd >=1.3.0
-  - boltons >=23.0.0
-  - charset-normalizer
-  - conda-package-handling >=2.2.0
-  - distro >=1.5.0
-  - frozendict >=2.4.2
-  - menuinst >=2
-  - msgpack-python >=1.1.1
-  - packaging >=26.3
-  - platformdirs >=3.10.0
-  - pluggy >=1.6.0
-  - pycosat >=0.6.3
-  - python
-  - requests >=2.28.0,<3
-  - ruamel.yaml >=0.11.14,<0.20
-  - setuptools >=60.0.0
-  - tqdm >=4
-  - truststore >=0.8.0
-  - conda-libmamba-solver >=26.7.0
-  - conda-lockfiles >=0.2.2
-  - conda-pycosat-solver >=26.10.0
-  - conda-pypi >=0.13.0
-  - conda-rattler-solver >=26.10.2
-  - conda-self >=0.3.0
-  - python_abi 3.11.* *_cp311
-  constrains:
-  - ca-certificates >=2026.10.19
-  - certifi >=2026.10.19
-  - conda-build >=25.9
-  - conda-content-trust >=0.3.0
-  - conda-env >=2.6
-  license: BSD-3-Clause
-  license_family: BSD
-  run_exports: {}
-  size: 1503810
-  timestamp: 1794320793031
-- conda: https://conda.anaconda.org/conda-forge/osx-arm64/conda-26.10.0-py312h90648fe_1.conda
-  sha256: 3b4825fb22207165e052cf500fbc733b36719ce40d61a49db806ecf206520278
-  md5: 7c1f373d5b186f888edb9444083e73c3
-  depends:
-  - archspec >=0.2.3
-  - backports.zstd >=1.3.0
-  - boltons >=23.0.0
-  - charset-normalizer
-  - conda-package-handling >=2.2.0
-  - distro >=1.5.0
-  - frozendict >=2.4.2
-  - menuinst >=2
-  - msgpack-python >=1.1.1
-  - packaging >=26.3
-  - platformdirs >=3.10.0
-  - pluggy >=1.6.0
-  - pycosat >=0.6.3
-  - python
-  - requests >=2.28.0,<3
-  - ruamel.yaml >=0.11.14,<0.20
-  - setuptools >=60.0.0
-  - tqdm >=4
-  - truststore >=0.8.0
-  - conda-libmamba-solver >=26.7.0
-  - conda-lockfiles >=0.2.2
-  - conda-pycosat-solver >=26.10.0
-  - conda-pypi >=0.13.0
-  - conda-rattler-solver >=26.10.2
-  - conda-self >=0.3.0
-  - python_abi 3.12.* *_cp312
-  constrains:
-  - ca-certificates >=2026.10.19
-  - certifi >=2026.10.19
-  - conda-build >=25.9
-  - conda-content-trust >=0.3.0
-  - conda-env >=2.6
-  license: BSD-3-Clause
-  license_family: BSD
-  run_exports: {}
-  size: 1464844
-  timestamp: 1794320796669
-- conda: https://conda.anaconda.org/conda-forge/osx-arm64/conda-26.10.0-py313hd75e819_1.conda
-  sha256: 435b24f0e53472d3453abd24047e33f9b7d0fe09fa08f193e99f9804924e9e51
-  md5: c9e9f9e005f5d2e01b8263bdb27ca8c8
-  depends:
-  - archspec >=0.2.3
-  - backports.zstd >=1.3.0
-  - boltons >=23.0.0
-  - charset-normalizer
-  - conda-package-handling >=2.2.0
-  - distro >=1.5.0
-  - frozendict >=2.4.2
-  - menuinst >=2
-  - msgpack-python >=1.1.1
-  - packaging >=26.3
-  - platformdirs >=3.10.0
-  - pluggy >=1.6.0
-  - pycosat >=0.6.3
-  - python
-  - requests >=2.28.0,<3
-  - ruamel.yaml >=0.11.14,<0.20
-  - setuptools >=60.0.0
-  - tqdm >=4
-  - truststore >=0.8.0
-  - conda-libmamba-solver >=26.7.0
-  - conda-lockfiles >=0.2.2
-  - conda-pycosat-solver >=26.10.0
-  - conda-pypi >=0.13.0
-  - conda-rattler-solver >=26.10.2
-  - conda-self >=0.3.0
-  - python_abi 3.13.* *_cp313
-  constrains:
-  - ca-certificates >=2026.10.19
-  - certifi >=2026.10.19
-  - conda-build >=25.9
-  - conda-content-trust >=0.3.0
-  - conda-env >=2.6
-  license: BSD-3-Clause
-  license_family: BSD
-  run_exports: {}
-  size: 1488415
-  timestamp: 1794320798286
-- conda: https://conda.anaconda.org/conda-forge/osx-arm64/conda-26.10.0-py314hb1e8f34_1.conda
-  sha256: aa34d1844922058ffaed051f293b8ae67f2e6e65ad802865c9047c9d415b30d9
-  md5: a74a6f35c071f7812bd48679489c8da0
-  depends:
-  - archspec >=0.2.3
-  - boltons >=23.0.0
-  - charset-normalizer
-  - conda-package-handling >=2.2.0
-  - distro >=1.5.0
-  - frozendict >=2.4.2
-  - menuinst >=2
-  - msgpack-python >=1.1.1
-  - packaging >=26.3
-  - platformdirs >=3.10.0
-  - pluggy >=1.6.0
-  - pycosat >=0.6.3
-  - python
-  - requests >=2.28.0,<3
-  - ruamel.yaml >=0.11.14,<0.20
-  - setuptools >=60.0.0
-  - tqdm >=4
-  - truststore >=0.8.0
-  - conda-libmamba-solver >=26.7.0
-  - conda-lockfiles >=0.2.2
-  - conda-pycosat-solver >=26.10.0
-  - conda-pypi >=0.13.0
-  - conda-rattler-solver >=26.10.2
-  - conda-self >=0.3.0
-  - python_abi 3.14.* *_cp314
-  constrains:
-  - ca-certificates >=2026.10.19
-  - certifi >=2026.10.19
-  - conda-build >=25.9
-  - conda-content-trust >=0.3.0
-  - conda-env >=2.6
-  license: BSD-3-Clause
-  license_family: BSD
-  run_exports: {}
-  size: 1534823
-  timestamp: 1794320799949
-- conda: https://conda.anaconda.org/conda-forge/osx-arm64/conda-26.10.0-py315habbd475_1.conda
-  sha256: 9428b5b4c3b979bdfb409d59c694d5ff4fc4530b92431e5fd94769e356d53090
-  md5: d157f22dae907efe18497c1670db8fc3
-  depends:
-  - archspec >=0.2.3
-  - boltons >=23.0.0
-  - charset-normalizer
-  - conda-package-handling >=2.2.0
-  - distro >=1.5.0
-  - frozendict >=2.4.2
-  - menuinst >=2
-  - msgpack-python >=1.1.1
-  - packaging >=26.3
-  - platformdirs >=3.10.0
-  - pluggy >=1.6.0
-  - pycosat >=0.6.3
-  - python
-  - requests >=2.28.0,<3
-  - ruamel.yaml >=0.11.14,<0.20
-  - setuptools >=60.0.0
-  - tqdm >=4
-  - truststore >=0.8.0
-  - conda-libmamba-solver >=26.7.0
-  - conda-lockfiles >=0.2.2
-  - conda-pycosat-solver >=26.10.0
-  - conda-pypi >=0.13.0
-  - conda-rattler-solver >=26.10.2
-  - conda-self >=0.3.0
-  - python_abi 3.15.* *_cp315
-  constrains:
-  - ca-certificates >=2026.10.19
-  - certifi >=2026.10.19
-  - conda-build >=25.9
-  - conda-content-trust >=0.3.0
-  - conda-env >=2.6
-  license: BSD-3-Clause
-  license_family: BSD
-  run_exports: {}
-  size: 1533957
-  timestamp: 1794320797027
 - conda: https://conda.anaconda.org/conda-forge/osx-arm64/coverage-7.17.5-py311h3f6aea8_0.conda
   sha256: 21a9d1e16d70bcfb297e83024d70b8d60cd19bd6c08a6e95bf50c1157343c6ea
   md5: feb147add8aa4d556ab241590cf0eeed
@@ -12008,214 +12190,6 @@ packages:
   run_exports: {}
   size: 179382
   timestamp: 1795433163936
-- conda: https://conda.anaconda.org/conda-forge/win-64/conda-26.10.0-py311h86c7a16_1.conda
-  sha256: ee64de25bf1aa26aaaf74927bdfdf7d5a2c59381cbd486380c1e09d846296a3d
-  md5: 510f437b0f566d4b470445a2aa0ca8ac
-  depends:
-  - archspec >=0.2.3
-  - backports.zstd >=1.3.0
-  - boltons >=23.0.0
-  - charset-normalizer
-  - conda-launchers >=24.7.1
-  - conda-package-handling >=2.2.0
-  - distro >=1.5.0
-  - frozendict >=2.4.2
-  - menuinst >=2
-  - msgpack-python >=1.1.1
-  - packaging >=26.3
-  - platformdirs >=3.10.0
-  - pluggy >=1.6.0
-  - pycosat >=0.6.3
-  - python
-  - requests >=2.28.0,<3
-  - ruamel.yaml >=0.11.14,<0.20
-  - setuptools >=60.0.0
-  - tqdm >=4
-  - truststore >=0.8.0
-  - conda-libmamba-solver >=26.7.0
-  - conda-lockfiles >=0.2.2
-  - conda-pycosat-solver >=26.10.0
-  - conda-pypi >=0.13.0
-  - conda-rattler-solver >=26.10.2
-  - conda-self >=0.3.0
-  - python_abi 3.11.* *_cp311
-  constrains:
-  - ca-certificates >=2026.10.19
-  - certifi >=2026.10.19
-  - conda-build >=25.9
-  - conda-content-trust >=0.3.0
-  - conda-env >=2.6
-  license: BSD-3-Clause
-  license_family: BSD
-  run_exports: {}
-  size: 1534825
-  timestamp: 1794320789235
-- conda: https://conda.anaconda.org/conda-forge/win-64/conda-26.10.0-py312h209ec74_1.conda
-  sha256: 8cef4ab3eca4760bc021228e0ee6df3cdb656751375dc6f17dfb1431d4d9bd6d
-  md5: 4e8bf2ecb7ad9741af46663c4b2752ea
-  depends:
-  - archspec >=0.2.3
-  - backports.zstd >=1.3.0
-  - boltons >=23.0.0
-  - charset-normalizer
-  - conda-launchers >=24.7.1
-  - conda-package-handling >=2.2.0
-  - distro >=1.5.0
-  - frozendict >=2.4.2
-  - menuinst >=2
-  - msgpack-python >=1.1.1
-  - packaging >=26.3
-  - platformdirs >=3.10.0
-  - pluggy >=1.6.0
-  - pycosat >=0.6.3
-  - python
-  - requests >=2.28.0,<3
-  - ruamel.yaml >=0.11.14,<0.20
-  - setuptools >=60.0.0
-  - tqdm >=4
-  - truststore >=0.8.0
-  - conda-libmamba-solver >=26.7.0
-  - conda-lockfiles >=0.2.2
-  - conda-pycosat-solver >=26.10.0
-  - conda-pypi >=0.13.0
-  - conda-rattler-solver >=26.10.2
-  - conda-self >=0.3.0
-  - python_abi 3.12.* *_cp312
-  constrains:
-  - ca-certificates >=2026.10.19
-  - certifi >=2026.10.19
-  - conda-build >=25.9
-  - conda-content-trust >=0.3.0
-  - conda-env >=2.6
-  license: BSD-3-Clause
-  license_family: BSD
-  run_exports: {}
-  size: 1495277
-  timestamp: 1794320804290
-- conda: https://conda.anaconda.org/conda-forge/win-64/conda-26.10.0-py313h82aeca2_1.conda
-  sha256: 935fd8f9bcbff2b2cfa85c51fd88f0b86a7029fae8911ecae7df79f5bb522133
-  md5: dc4b93569e2377598973a2d2995b4d21
-  depends:
-  - archspec >=0.2.3
-  - backports.zstd >=1.3.0
-  - boltons >=23.0.0
-  - charset-normalizer
-  - conda-launchers >=24.7.1
-  - conda-package-handling >=2.2.0
-  - distro >=1.5.0
-  - frozendict >=2.4.2
-  - menuinst >=2
-  - msgpack-python >=1.1.1
-  - packaging >=26.3
-  - platformdirs >=3.10.0
-  - pluggy >=1.6.0
-  - pycosat >=0.6.3
-  - python
-  - requests >=2.28.0,<3
-  - ruamel.yaml >=0.11.14,<0.20
-  - setuptools >=60.0.0
-  - tqdm >=4
-  - truststore >=0.8.0
-  - conda-libmamba-solver >=26.7.0
-  - conda-lockfiles >=0.2.2
-  - conda-pycosat-solver >=26.10.0
-  - conda-pypi >=0.13.0
-  - conda-rattler-solver >=26.10.2
-  - conda-self >=0.3.0
-  - python_abi 3.13.* *_cp313
-  constrains:
-  - ca-certificates >=2026.10.19
-  - certifi >=2026.10.19
-  - conda-build >=25.9
-  - conda-content-trust >=0.3.0
-  - conda-env >=2.6
-  license: BSD-3-Clause
-  license_family: BSD
-  run_exports: {}
-  size: 1518814
-  timestamp: 1794320788833
-- conda: https://conda.anaconda.org/conda-forge/win-64/conda-26.10.0-py314hb821551_1.conda
-  sha256: 9d69cf91a5c8b1b523f134dc774212b44a69c5227989e4219dfa4eb5dc91c086
-  md5: ce5a7f3fedbdde564016ee8b2552b779
-  depends:
-  - archspec >=0.2.3
-  - boltons >=23.0.0
-  - charset-normalizer
-  - conda-launchers >=24.7.1
-  - conda-package-handling >=2.2.0
-  - distro >=1.5.0
-  - frozendict >=2.4.2
-  - menuinst >=2
-  - msgpack-python >=1.1.1
-  - packaging >=26.3
-  - platformdirs >=3.10.0
-  - pluggy >=1.6.0
-  - pycosat >=0.6.3
-  - python
-  - requests >=2.28.0,<3
-  - ruamel.yaml >=0.11.14,<0.20
-  - setuptools >=60.0.0
-  - tqdm >=4
-  - truststore >=0.8.0
-  - conda-libmamba-solver >=26.7.0
-  - conda-lockfiles >=0.2.2
-  - conda-pycosat-solver >=26.10.0
-  - conda-pypi >=0.13.0
-  - conda-rattler-solver >=26.10.2
-  - conda-self >=0.3.0
-  - python_abi 3.14.* *_cp314
-  constrains:
-  - ca-certificates >=2026.10.19
-  - certifi >=2026.10.19
-  - conda-build >=25.9
-  - conda-content-trust >=0.3.0
-  - conda-env >=2.6
-  license: BSD-3-Clause
-  license_family: BSD
-  run_exports: {}
-  size: 1565507
-  timestamp: 1794320807606
-- conda: https://conda.anaconda.org/conda-forge/win-64/conda-26.10.0-py315h9b8d8fa_1.conda
-  sha256: 3f48f3735cb1c52efe9ec4ba095215e42175c948a497058eb95d50a855275187
-  md5: 679c60c454ff9fb1e57677b03633c025
-  depends:
-  - archspec >=0.2.3
-  - boltons >=23.0.0
-  - charset-normalizer
-  - conda-launchers >=24.7.1
-  - conda-package-handling >=2.2.0
-  - distro >=1.5.0
-  - frozendict >=2.4.2
-  - menuinst >=2
-  - msgpack-python >=1.1.1
-  - packaging >=26.3
-  - platformdirs >=3.10.0
-  - pluggy >=1.6.0
-  - pycosat >=0.6.3
-  - python
-  - requests >=2.28.0,<3
-  - ruamel.yaml >=0.11.14,<0.20
-  - setuptools >=60.0.0
-  - tqdm >=4
-  - truststore >=0.8.0
-  - conda-libmamba-solver >=26.7.0
-  - conda-lockfiles >=0.2.2
-  - conda-pycosat-solver >=26.10.0
-  - conda-pypi >=0.13.0
-  - conda-rattler-solver >=26.10.2
-  - conda-self >=0.3.0
-  - python_abi 3.15.* *_cp315
-  constrains:
-  - ca-certificates >=2026.10.19
-  - certifi >=2026.10.19
-  - conda-build >=25.9
-  - conda-content-trust >=0.3.0
-  - conda-env >=2.6
-  license: BSD-3-Clause
-  license_family: BSD
-  run_exports: {}
-  size: 1573582
-  timestamp: 1794320792823
 - conda: https://conda.anaconda.org/conda-forge/win-64/coverage-7.17.5-py311h9780b63_0.conda
   sha256: a6080e8833e68ce75f13bb74731285cb39e7866fe4add438cc1727829b9f03c8
   md5: 091219a7d9aec8c9834c3a270185b54a

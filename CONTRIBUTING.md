@@ -11,41 +11,35 @@ git clone https://github.com/conda/conda-self
 ```
 cd conda-self
 ```
-4. Run the help message.
-```
-pixi run -e dev conda self --help
-```
 
-We _could_ just use the default pixi env to try things, but it doesn't write a good `history` file, so `conda self` will misunderstand what to do and remove everything sometimes. For now, let's use this default conda to create a demo environment to do things with:
+Use a separate conda environment for trying commands so they do not change
+Pixi's development environment.
 
-1. Create a demo environment with `conda` and `pip`.
+1. Create a demo environment with a compatible conda canary and `conda-pypi`.
 ```
-pixi run -e dev conda create -p .pixi/envs/demo "conda>=26.10.0" pip
+pixi run -e dev conda create -p .pixi/envs/demo --override-channels -c conda-forge "conda-canary/label/dev::conda>26.10.0.64" conda-pypi
 ```
-2. `conda-spawn` is included in the pixi configuration, which you can use to pseudo-activate the environment:
-```
-pixi run conda spawn ./.pixi/envs/demo
-```
-If not, simply activate the environment.
+2. If your shell is initialized for conda, activate the environment.
 ```
 conda activate .pixi/envs/demo
 ```
-3. Install the pinned conda package built by the Pixi task, then `conda-self`.
+Otherwise, prefix the commands in steps 3 and 4 with
+`pixi run -e dev conda run -p .pixi/envs/demo`.
+
+3. Install the checkout as an editable conda package.
 ```
-conda install --yes .pixi/conda-source/dev/noarch/conda-26.11.0.dev66-pypi_0.conda
-pip install -e .
+python -m conda pypi install --editable . --yes
 ```
 4. Play with `python -m conda self`.
-   1. `python -m conda self update`
-   2. `python -m conda self install numpy`
+   1. `python -m conda self --help`
+   2. `python -m conda self update`
    3. `python -m conda self install conda-rich`
    4. `python -m conda self remove conda-rich`
 
-The Pixi tasks build a pinned conda source revision, convert it to a conda
-package, and install it with package records intact. It contains the native
-plugin package APIs planned for conda 26.11.0 and works on Python 3.11 through
-3.15 without interpreter-specific canary packages. Use the tasks rather than
-calling an environment's Python directly before setup.
+The Pixi environments install conda from `conda-canary/label/dev` and use
+`conda-forge` for the other dependencies. The conda dependency names its channel
+explicitly so Pixi can select the canary with strict channel priority.
+`conda-pypi` installs the editable checkout with conda package records.
 
 The package build uses `conda-forge` and `conda-canary/label/dev` to resolve the
 recipe's conda requirement. Flexible channel priority lets it select a compatible
@@ -72,8 +66,8 @@ pixi run demos
 ```
 
 Each tape sources `demos/_setup.sh`, which creates and cleans up an isolated
-temporary Miniforge installation. The Pixi task first builds and converts the
-pinned conda source package, which setup installs before the current checkout.
+temporary Miniforge installation. Setup installs a compatible conda canary and
+the current checkout.
 Do not source the setup script in a working shell. Keep
 setup hidden in recordings, but keep the demonstrated commands and their
 prerequisites on the corresponding page.
@@ -115,11 +109,9 @@ comments are disabled.
 
 ## With `conda` only
 
-For Python 3.11 through 3.14, the pinned source revision is also available as
-`26.10.0.66+gbdbad6818` from `conda-canary/label/dev`. The recipe requires
-`conda >26.10.0.64` to include native plugin installation into frozen base.
-Python 3.15 still needs the Pixi source build because there is no canary
-package for that interpreter yet.
+This setup uses the same conda canary channel as Pixi and supports Python
+3.11 through 3.15. The project requires `conda >26.10.0.64` for native plugin
+installation into frozen base.
 
 1. Fork and clone this repository.
 ```
@@ -130,23 +122,20 @@ git clone https://github.com/conda/conda-self
 cd conda-self
 ```
 
-3. Create an environment with the pinned canary and Python 3.11 through 3.14.
+3. Create an environment with a compatible conda canary and `conda-pypi`.
 ```
-conda create -n conda-self-dev -c conda-forge "python>=3.11,<3.15" "conda-canary/label/dev::conda==26.10.0.66+gbdbad6818" pip
+conda create -n conda-self-dev --override-channels -c conda-forge "python>=3.11" "conda-canary/label/dev::conda>26.10.0.64" conda-pypi
 ```
-   Once conda 26.11.0 is released, use `"conda>=26.11.0"` instead of the
-   channel-qualified canary spec.
-4. Activate the environment and install `conda self`.
+4. Activate the environment.
 ```
 conda activate conda-self-dev
-conda install conda-self --only-deps
 ```
-5. `pip` install the package.
+5. Install the checkout as an editable conda package.
 ```
-python -m pip install -e . --no-deps
+python -m conda pypi install --editable . --yes
 ```
 6. Play with `python -m conda self`
-   1. `python -m conda self install numpy`
+   1. `python -m conda self --help`
    2. `python -m conda self install conda-rich`
    3. `python -m conda self update`
    4. `python -m conda self remove conda-rich`
